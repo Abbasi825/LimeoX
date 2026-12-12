@@ -1,0 +1,34 @@
+{
+  "label_to_id": {
+    "Automotive & Transport": 0,
+    "Climate Policy": 1,
+    "Crime and Legal News": 2,
+    "Education": 3,
+    "Film, TV and Music": 4,
+    "Food and Recipes": 5,
+    "Health and Medicine": 6,
+    "Islam": 7,
+    "Space and Astronomy": 8,
+    "Sports": 9,
+    "Technology Companies": 10,
+    "Travel Guides": 11,
+    "U.S. Politics": 12,
+    "Video Games": 13
+  },
+  "id_to_label": {
+    "0": "Automotive & Transport",
+    "1": "Climate Policy",
+    "2": "Crime and Legal News",
+    "3": "Education",
+    "4": "Film, TV and Music",
+    "5": "Food and Recipes",
+    "6": "Health and Medicine",
+    "7": "Islam",
+    "8": "Space and Astronomy",
+    "9": "Sports",
+    "10": "Technology Companies",
+    "11": "Travel Guides",
+    "12": "U.S. Politics",
+    "13": "Video Games"
+  }
+}

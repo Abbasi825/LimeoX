@@ -1,0 +1,39 @@
+{
+  "run_id": "roberta_base_20261205T055515Z",
+  "source_step7_run": "cl_20261202_165153",
+  "source_rows": 49944,
+  "reviewed_assigned_eligible_before_dedup": 43748,
+  "rejected_rows_excluded": 1209,
+  "pending_or_other_review_rows_excluded": 0,
+  "uncertain_rows_excluded": 4995,
+  "conflicting_duplicate_rows_excluded": 0,
+  "final_unique_rows": 43748,
+  "labels": [
+    "Automotive & Transport",
+    "Climate Policy",
+    "Crime and Legal News",
+    "Education",
+    "Film, TV and Music",
+    "Food and Recipes",
+    "Health and Medicine",
+    "Islam",
+    "Space and Astronomy",
+    "Sports",
+    "Technology Companies",
+    "Travel Guides",
+    "U.S. Politics",
+    "Video Games"
+  ],
+  "split_sizes": {
+    "train": 30623,
+    "validation": 4375,
+    "test": 8750
+  },
+  "split_percentages": {
+    "train": 70,
+    "validation": 10,
+    "test": 20
+  },
+  "seed": 42,
+  "target_note": "Reviewed cluster labels are pseudo-labels; metrics evaluate agreement with them, not independently verified newsroom truth."
+}
