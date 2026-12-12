@@ -1,0 +1,184 @@
+{
+  "run_id": "fe_20261201_042519",
+  "created_utc": "2026-12-01T05:35:12.297401+00:00",
+  "stage": "step5_feature_engineering",
+  "input": {
+    "step4_run": "run_20261201_035107",
+    "file": "C:\\Users\\M.A Technologies\\Desktop\\LimeoX\\06-Data-Summarization\\processed_data\\run_20261201_035107\\articles_summarized.csv",
+    "sha256": "f7013bf61d0c216d5477a6ff7cb623e738ace2048b3ac95b7f66eceff387fa65",
+    "rows_in": 49944
+  },
+  "counts": {
+    "rows_in": 49944,
+    "rows_with_features": 49944,
+    "invalid_text_excluded": 0,
+    "invalid_article_ids_first100": [],
+    "summary_fallback_to_content": 0,
+    "title_missing_summary_only": 0
+  },
+  "text_processing": {
+    "embedding_text": "title + '. ' + summary (HTML/URL hataye, NFKC unicode, quotes normalize; case, stopwords aur punctuation wese hi)",
+    "tfidf_text": "lowercase, sirf letters (digits/symbols hataye), English stopwords hataye, 1-2 gram tokens, min length 2",
+    "missing_handling": "summary < 5 words -> content ke pehle 60 words; title < 3 chars -> sirf summary; total < 3 words -> features se bahar (ids upar)"
+  },
+  "experiment": {
+    "sample_size": 8000,
+    "k": 15,
+    "metrics": "knn10_purity + kmeans_nmi (source-topic labels proxy)",
+    "label_match_rate": 1.0,
+    "results": [
+      {
+        "variant": "tfidf_title",
+        "dims": 100,
+        "knn10_purity": 0.3012,
+        "kmeans_nmi": 0.1193,
+        "silhouette": 0.0722
+      },
+      {
+        "variant": "tfidf_summary",
+        "dims": 100,
+        "knn10_purity": 0.4454,
+        "kmeans_nmi": 0.2846,
+        "silhouette": 0.0511
+      },
+      {
+        "variant": "tfidf_combined",
+        "dims": 100,
+        "knn10_purity": 0.5101,
+        "kmeans_nmi": 0.3607,
+        "silhouette": 0.061
+      },
+      {
+        "variant": "emb_title",
+        "dims": 384,
+        "knn10_purity": 0.5184,
+        "kmeans_nmi": 0.4178,
+        "silhouette": 0.0331
+      },
+      {
+        "variant": "emb_summary",
+        "dims": 384,
+        "knn10_purity": 0.5731,
+        "kmeans_nmi": 0.4889,
+        "silhouette": 0.0359
+      },
+      {
+        "variant": "emb_combined",
+        "dims": 384,
+        "knn10_purity": 0.5906,
+        "kmeans_nmi": 0.5016,
+        "silhouette": 0.0364
+      },
+      {
+        "variant": "emb_weighted",
+        "dims": 384,
+        "knn10_purity": 0.5936,
+        "kmeans_nmi": 0.5122,
+        "silhouette": 0.0406
+      }
+    ]
+  },
+  "decision": {
+    "selected_variant": "emb_weighted",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "device": "cpu",
+    "reasoning": [
+      "Title aur summary ke 3 tareeqe (alag alag, combined text, weighted average) sample par test kiye; best 'emb_weighted' raha (purity 0.594, NMI 0.512).",
+      "Semantic embeddings ko primary feature rakha kyun ke TF-IDF sirf lafz ka overlap dekhta hai, jab ke transformer ek jaise maani wale alag lafzon ko bhi qareeb rakhta hai.",
+      "TF-IDF + SVD ko comparison/baseline ke taur par bhi save kiya (statistical representation).",
+      "Embeddings (384-dim) ko PCA se 128 dims tak kam kiya aur L2-normalize kiya (cosine geometry barqarar, clustering tez); explained variance 0.776.",
+      "TF-IDF (42909 features) ko TruncatedSVD se 256 dims tak kam kiya (explained variance 0.119).",
+      "Labels sirf evaluation ke liye use hue, kisi feature ya fitting mein nahi (leakage nahi)."
+    ],
+    "weights": {
+      "w_title": 0.35,
+      "w_summary": 0.65
+    }
+  },
+  "features": {
+    "embeddings_full": {
+      "file": "embeddings_full.npy",
+      "shape": [
+        49944,
+        384
+      ],
+      "dtype": "float32",
+      "normalized": true
+    },
+    "embeddings_pca": {
+      "file": "embeddings_pca.npy",
+      "shape": [
+        49944,
+        128
+      ],
+      "dtype": "float32",
+      "explained_variance": 0.7758,
+      "also_in_csv": "columns f000..f127"
+    },
+    "tfidf_svd": {
+      "file": "tfidf_svd.npy",
+      "shape": [
+        49944,
+        256
+      ],
+      "dtype": "float32",
+      "explained_variance": 0.1191
+    },
+    "tfidf_sparse": {
+      "file": "tfidf_sparse.npz",
+      "shape": [
+        49944,
+        42909
+      ],
+      "nnz": 1474862
+    },
+    "fitted_objects": "transformers.joblib (tfidf_vectorizer, tfidf_svd, embedding_pca) - naye article ko wahi features dene ke liye"
+  },
+  "row_mapping": "processed_data.csv ka 'emb_row' = row index in har .npy file; 'article_id' = step 4 ka primary key",
+  "archived_previous_csv": null,
+  "environment": {
+    "python": "3.12.10",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "os": "Windows-10-10.0.19045-SP0",
+    "sklearn": "1.9.1",
+    "device": "cpu"
+  },
+  "runtime_seconds": 4192.8,
+  "files": {
+    "embeddings_full.npy": {
+      "path": "Processed_Data\\features\\fe_20261201_042519\\embeddings_full.npy",
+      "bytes": 76714112,
+      "sha256": "ea04bd191d6d31d500af0d418bce9ed7bea2eee514e31905581bd846cae6730a"
+    },
+    "embeddings_pca.npy": {
+      "path": "Processed_Data\\features\\fe_20261201_042519\\embeddings_pca.npy",
+      "bytes": 25571456,
+      "sha256": "271c85f1ff804a64e84a067b2149ceae0bac6f235983df53776186189783c72c"
+    },
+    "tfidf_sparse.npz": {
+      "path": "Processed_Data\\features\\fe_20261201_042519\\tfidf_sparse.npz",
+      "bytes": 8159781,
+      "sha256": "0ad4d1da6b208db56b11d23307ab1f138ed8e1729c8abf94191fe3b2cf8384f5"
+    },
+    "tfidf_svd.npy": {
+      "path": "Processed_Data\\features\\fe_20261201_042519\\tfidf_svd.npy",
+      "bytes": 51142784,
+      "sha256": "073cb947fe8cd5af7cd9ebf3da17c07557c3d2c07eb233d88084ecd9c83af31f"
+    },
+    "transformers.joblib": {
+      "path": "Processed_Data\\features\\fe_20261201_042519\\transformers.joblib",
+      "bytes": 45675393,
+      "sha256": "bd8b32ebb244b4b1429dae7ac0b8190711de7b1aded4d6054e30b3f72446166a"
+    },
+    "processed_data.csv": {
+      "path": "Processed_Data\\processed_data.csv",
+      "bytes": 80522377,
+      "sha256": "6070d003976e998c8a5a71450a6a6771fc9bec97102c51f57c67cb3459a55302"
+    }
+  },
+  "limitations": [
+    "Experiment ke labels source-topic par based hain (noisy proxy, ground truth nahi).",
+    "Sample (8000 articles) par variant select hua, poore data par nahi."
+  ]
+}

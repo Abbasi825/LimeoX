@@ -1,0 +1,10 @@
+# Full feature outputs
+features/
+processed_data.csv
+
+# Caches and temporary outputs
+*_cache/
+.ipynb_checkpoints/
+*.npy
+*.npz
+*.joblib
