@@ -1,0 +1,107 @@
+{
+  "test_loss": 0.4978239616121565,
+  "accuracy": 0.9286857142857143,
+  "macro_f1": 0.9270921743480385,
+  "weighted_f1": 0.9286526440461108,
+  "test_examples": 8750,
+  "per_class": {
+    "cars": {
+      "precision": 0.9655172413793104,
+      "recall": 0.9787234042553191,
+      "f1-score": 0.9720754716981133,
+      "support": 658.0
+    },
+    "Climate Policy": {
+      "precision": 0.9226277372262773,
+      "recall": 0.9475262368815592,
+      "f1-score": 0.9349112426035503,
+      "support": 667.0
+    },
+    "Crime and Legal News": {
+      "precision": 0.8616071428571429,
+      "recall": 0.8772727272727273,
+      "f1-score": 0.8693693693693694,
+      "support": 440.0
+    },
+    "Education": {
+      "precision": 0.9407051282051282,
+      "recall": 0.9392,
+      "f1-score": 0.9399519615692554,
+      "support": 625.0
+    },
+    "Film, TV and Music": {
+      "precision": 0.9269972451790633,
+      "recall": 0.9057873485868102,
+      "f1-score": 0.9162695711368277,
+      "support": 743.0
+    },
+    "Food and Recipes": {
+      "precision": 0.9692982456140351,
+      "recall": 0.958092485549133,
+      "f1-score": 0.9636627906976745,
+      "support": 692.0
+    },
+    "Health and Medicine": {
+      "precision": 0.9198855507868383,
+      "recall": 0.9497784342688331,
+      "f1-score": 0.934593023255814,
+      "support": 677.0
+    },
+    "Islam": {
+      "precision": 0.9467889908256881,
+      "recall": 0.9573283858998145,
+      "f1-score": 0.9520295202952029,
+      "support": 539.0
+    },
+    "Space and Astronomy": {
+      "precision": 0.9364705882352942,
+      "recall": 0.9191685912240185,
+      "f1-score": 0.9277389277389277,
+      "support": 433.0
+    },
+    "sports": {
+      "precision": 0.9682299546142209,
+      "recall": 0.9580838323353293,
+      "f1-score": 0.963130173062453,
+      "support": 668.0
+    },
+    "Technology Companies": {
+      "precision": 0.9123376623376623,
+      "recall": 0.9016042780748663,
+      "f1-score": 0.9069392146315223,
+      "support": 935.0
+    },
+    "Travel Guides": {
+      "precision": 0.9039735099337748,
+      "recall": 0.9191919191919192,
+      "f1-score": 0.9115191986644408,
+      "support": 594.0
+    },
+    "U.S. Politics": {
+      "precision": 0.922077922077922,
+      "recall": 0.879646017699115,
+      "f1-score": 0.9003623188405797,
+      "support": 565.0
+    },
+    "Video Games": {
+      "precision": 0.882466281310212,
+      "recall": 0.8910505836575876,
+      "f1-score": 0.8867376573088093,
+      "support": 514.0
+    },
+    "accuracy": 0.9286857142857143,
+    "macro avg": {
+      "precision": 0.9270702286130408,
+      "recall": 0.9273181603497881,
+      "f1-score": 0.9270921743480385,
+      "support": 8750.0
+    },
+    "weighted avg": {
+      "precision": 0.9288197788292101,
+      "recall": 0.9286857142857143,
+      "f1-score": 0.9286526440461108,
+      "support": 8750.0
+    }
+  },
+  "target_note": "Scores evaluate the reviewed cluster pseudo-labels, not independent editorial ground truth."
+}
