@@ -1,0 +1,10 @@
+{
+    "model_name": "sshleifer/distilbart-cnn-12-6",
+    "max_input_length": 768,
+    "max_output_length": 100,
+    "min_output_length": 30,
+    "batch_size": 32,
+    "num_beams": 2,
+    "max_chars": 4000,
+    "device_fallback": "cuda if available, else cpu"
+}
