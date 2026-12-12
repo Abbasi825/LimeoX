@@ -1,0 +1,42 @@
+{
+  "config_type": "preprocessing_reference",
+  "runtime_config": false,
+  "primary_notebook": "Preprocessing.ipynb",
+  "input": {
+    "default_source": "01-Data-Scraping/Scraper_Data/Final-Articles.csv",
+    "input_format": "CSV",
+    "fallback": "small DEMO dataset if the source file is unavailable"
+  },
+  "output_directory": "preprocessed_output",
+  "quality_thresholds": {
+    "minimum_title_characters": 8,
+    "minimum_content_characters": 200
+  },
+  "text_processing": [
+    "Standardize and merge equivalent source columns",
+    "Normalize missing values and whitespace",
+    "Remove HTML tags and unescape HTML entities",
+    "Normalize Unicode to NFKC",
+    "Normalize URL form without tracking-parameter removal",
+    "Extract the website domain",
+    "Generate ISO-style UTC publication timestamps"
+  ],
+  "duplicate_detection": [
+    "Exact row values",
+    "Cleaned article URL",
+    "Normalized title plus normalized content"
+  ],
+  "review_and_rejection_rules": {
+    "review_flags": [
+      "short_content",
+      "short_title",
+      "missing_or_invalid_publication_time",
+      "possible_block_or_paywall"
+    ],
+    "rejection_for_full_text_nlp": "Reserved for rows with critical data-quality issues"
+  },
+  "observed_environment": {
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  }
+}
