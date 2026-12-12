@@ -1,0 +1,66 @@
+{
+  "config_type": "validation_reference",
+  "runtime_config": false,
+  "primary_notebook": "Data-Validation.ipynb",
+  "input": {
+    "default_source": "02-Data-Preprocessing/preprocessed_output/news_clean.csv",
+    "input_format": "CSV",
+    "fallback": "demonstration records if the input file is unavailable"
+  },
+  "output_directory": "validation_output",
+  "contract": {
+    "required_columns": [
+      "news_url_clean",
+      "title_clean",
+      "content_clean"
+    ],
+    "optional_columns": [
+      "published_at_utc",
+      "author_clean",
+      "domain",
+      "scraped_at_utc"
+    ],
+    "min_title_chars_warning": 8,
+    "min_content_chars_warning": 200,
+    "known_error_patterns": [
+      "access denied",
+      "enable javascript",
+      "captcha",
+      "robot check",
+      "403 forbidden",
+      "page not found"
+    ]
+  },
+  "rule_ids": {
+    "SCHEMA_001": "Missing required column",
+    "SCHEMA_002": "Unexpected duplicate column name",
+    "FIELD_001": "Missing or non-string required field",
+    "TYPE_001": "Unexpected numeric or type value",
+    "URL_001": "Invalid HTTP(S) URL",
+    "URL_002": "Domain mismatch or missing domain",
+    "TIME_001": "Optional field is not parsed",
+    "TIME_002": "Timestamp parses only using fallback formats",
+    "TIME_003": "Required parsed timestamp is unavailable",
+    "TEXT_001": "Short title",
+    "TEXT_002": "Short content",
+    "TEXT_003": "Block, CAPTCHA, or access-error response",
+    "DUP_001": "Duplicate URL",
+    "DUP_002": "Duplicate title/content signature"
+  },
+  "disposition_policy": {
+    "ACCEPT": "No row-level issues",
+    "WARNING": "Non-fatal issue requiring review",
+    "QUARANTINE": "Fatal issue such as missing required data or invalid URL"
+  },
+  "observed_run": {
+    "input_rows": 49995,
+    "input_columns": 45,
+    "total_issues": 35,
+    "affected_rows": 35,
+    "accept": 49960,
+    "warning": 35,
+    "quarantine": 0,
+    "warning_rule": "TEXT_003",
+    "warning_severity": "WARNING"
+  }
+}

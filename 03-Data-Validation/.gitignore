@@ -1,0 +1,9 @@
+# Full validation outputs
+validation_output/
+articles_validated.csv
+articles_clear.csv
+
+# Notebook state and temporary files
+.ipynb_checkpoints/
+*.tmp
+*.log
