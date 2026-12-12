@@ -1,0 +1,13 @@
+{
+  "model_name_or_path": "FacebookAI/roberta-base",
+  "max_sequence_length": 256,
+  "train_batch_size": 32,
+  "eval_batch_size": 32,
+  "learning_rate": 2e-05,
+  "num_train_epochs": 6,
+  "weight_decay": 0.1,
+  "warmup_ratio": 0.06,
+  "early_stopping_patience": 3,
+  "seed": 42,
+  "fp16_enabled": true
+}
