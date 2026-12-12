@@ -1,0 +1,60 @@
+{
+  "config_type": "presentation_reference",
+  "runtime_config": false,
+  "primary_notebook": "Scraping/03-source-permission-review.ipynb",
+  "configuration_note": "The notebook contains several historical scraper revisions with different settings. These are separate observed settings, not one unified configuration loaded by the notebook.",
+  "source_registry": {
+    "file": "data/raw/sources.csv",
+    "registered_sources": 236
+  },
+  "discovery_pipeline_settings": {
+    "mode_in_notebook": "DISCOVER",
+    "target_articles_setting": 50000,
+    "max_sitemap_depth": 3,
+    "max_urls_per_sitemap": 20000,
+    "discovery_workers": 3,
+    "collection_workers": 3,
+    "request_timeout_seconds": 20,
+    "retries": 3,
+    "domain_delay_seconds": 1.5,
+    "retry_delay_seconds": 3,
+    "checkpoint_batch_size": 50
+  },
+  "article_extraction_settings_observed": {
+    "methods": [
+      "RSS feed URL discovery",
+      "Sitemap URL discovery",
+      "robots.txt checks",
+      "requests plus Trafilatura bare_extraction for article text and metadata"
+    ],
+    "minimum_words": 150,
+    "worker_counts_across_notebook_revisions": [
+      8,
+      10,
+      12,
+      16,
+      32
+    ],
+    "initial_test_mode": true,
+    "full_collection_mode_observed": true,
+    "initial_global_target": 50000,
+    "later_category_supplement_target": 4700,
+    "final_balancing_target_per_category": 3333
+  },
+  "storage_and_deduplication": {
+    "historical_database": "Scraper_Data/articles_full.db",
+    "database_article_rows": 103051,
+    "database_source_labels": 91,
+    "storage": "SQLite with resumable URL/article records",
+    "deduplication_keys": [
+      "article URL",
+      "content hash"
+    ],
+    "csv_export": true
+  },
+  "permission_status": {
+    "latest_permission_gated_run_status": "NO_ELIGIBLE_PERMISSION_VERIFIED_SOURCES",
+    "new_articles_in_latest_run": 0,
+    "note": "The existing historical dataset is separate from the latest permission-gated run."
+  }
+}
