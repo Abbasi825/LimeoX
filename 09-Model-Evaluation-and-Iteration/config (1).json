@@ -1,0 +1,15 @@
+{
+  "evaluation_framework": "scikit-learn / HuggingFace Transformers",
+  "test_batch_size": 32,
+  "metrics_tracked": [
+    "accuracy",
+    "macro_f1",
+    "weighted_f1",
+    "precision_per_class",
+    "recall_per_class",
+    "roc_auc_weighted"
+  ],
+  "visualizations_generated": [
+    "confusion_matrix_plot.png"
+  ]
+}

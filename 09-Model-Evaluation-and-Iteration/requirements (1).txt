@@ -1,0 +1,7 @@
+transformers>=4.45,<6.0
+torch>=2.0
+pandas>=2.0
+scikit-learn>=1.4
+matplotlib
+seaborn
+jupyter
