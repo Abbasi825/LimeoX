@@ -1,0 +1,8 @@
+beautifulsoup4==4.15.0
+feedparser
+lxml
+pandas
+requests
+trafilatura
+tqdm
+ultimate-sitemap-parser

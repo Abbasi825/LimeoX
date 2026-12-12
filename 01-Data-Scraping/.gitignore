@@ -1,0 +1,11 @@
+# Full scraped datasets and databases
+Scraper_Data/
+
+# Logs and temporary outputs
+logs/
+archive/
+*.log
+*.tmp
+*.db
+*.db-shm
+*.db-wal
