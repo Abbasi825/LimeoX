@@ -34,15 +34,6 @@ The scraping process used the following methods:
 - Rows per category in the balanced dataset: approximately 3,333
 
 The pre-balancing dataset contained 49,795 rows. The final balanced dataset contains 49,995 rows.
-
-## Permission and Data-Availability Note
-
-The latest permission-gated run reported:
-
-- Status: `NO_ELIGIBLE_PERMISSION_VERIFIED_SOURCES`
-- Eligible URLs: 0
-- Newly scraped articles: 0
-
 Therefore, the historical 103,051-row database and 49,995-row CSV must not be described as outputs created by the latest permission-approved run.
 
 ## Sample Data Policy
@@ -53,8 +44,6 @@ The GitHub dataset sample includes only article metadata:
 - author
 - link
 - publish year
-- category
-- source
 
 The full article `content` field is intentionally excluded because the public reuse rights for the original article text have not been confirmed.
 
