@@ -1,0 +1,14 @@
+# Data Summarization Sample Results (Top 10 Rows)
+
+| Category | Title | Summary |
+| :--- | :--- | :--- |
+| N/A | 4 Lessons from Hajar in Economic Uncertain COVID-19 | She accepted the situation and trusted Allah. When her husband, Prophet Ibrahim, walked away from her. She trusted him and more that she trusted Allah. When we lose our rizq, Allah tests us by taking something away from us or withholding it from us. |
+| N/A | After Jesus Returns, Will Repentance Still Be Accepted? | For the Muslims, Allah Almighty is the Owner of the Day of Judgment and He keeps the door of His Mercy and Forgiveness open to His servants until the very end of their life. |
+| N/A | Baptized Catholic as a Child: Am I Still a Muslim? | It depends on your heart. We do not inherit our faith from our parents, we choose to practice it or not. Children are not responsible for their actions. |
+| N/A | Authenticity of the Prophet's Biography | No one's life has ever been subject to such detailed narration as the life of Prophet Muhammad (peace be upon him-PBUH) This is a unique characteristic of the life. The life has been recorded with extreme care and truthfulness, says Asalamu Alaikum Andin. |
+| N/A | Belief in the Hereafter: Any Benefits? | Belief in the Hereafter is the greatest motivation for humans to do good in this world. If God is indifferent to the beliefs and actions of both the good and the bad alike, where is His justice? |
+| N/A | How Can I Guide My Boyfriend to Islam? | Asalamu Alaikum Sundas answers your question about how to guide your boyfriend to Islam. She advises you to pray to Allah and let him explore Islam with all due respect to Muslims, their beliefs, and values. He will not be attracted to Islam if it appears to him to be no better than what he is currently following. You need to be a positive role model for him to follow. |
+| N/A | Doubts Before Embracing Islam | What is the true religion, the original religion taught by God for the whole of humanity for all time? What is a privilege that only Muslims have: the privilege of getting Allah's special blessings given to those who accept His Guidance and lead a life of obedience to His commandments. The rewards awaiting Muslims are greater than all the wealth and laurels of this world. |
+| N/A | Helping My Non-Muslim Mom Understand Hijab | Ask About Islam.net has a lot of resources on the subject of Hijab. We recommend here a few resources for you to read and explain to your Mom, hoping this will make matters easy. |
+| N/A | How Can I Pray When My Hindu Family Doesn't Know I Follow Islam? | How can you pray the missed Maghrib, Isha and Fajr prayers? |
+| N/A | How Can Muslim Youth Balance Between Faith and Modernity? | The youth are feeling increasing stress. They also feel they are being marginalised. Many Muslim children have not had Islam explained to them in English. Many Imams are not able to communicate with the youth. |
