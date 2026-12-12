@@ -1,0 +1,45 @@
+{
+  "config_type": "cluster_labeling_reference",
+  "runtime_config": false,
+  "primary_notebook": "Cluster-Labeling.ipynb",
+  "input": {
+    "cluster_csv": "06-Clustering/Cluster_Data/cluster_data.csv",
+    "cluster_summary": "06-Clustering/Cluster_Data/summary.json",
+    "cluster_run": "cl_20261202_165153",
+    "clusters": 15
+  },
+  "model": {
+    "provider": "Ollama",
+    "model_id": "qwen3:1.7b",
+    "api_url": "http://localhost:11434/api/chat",
+    "temperature_initial": 0.1,
+    "temperature_retry": 0.2,
+    "response_format": "JSON"
+  },
+  "generation": {
+    "representative_samples": 5,
+    "title_limit_characters": 200,
+    "summary_limit_characters": 350,
+    "candidate_fields": [
+      "label",
+      "common_topic",
+      "rationale",
+      "confidence"
+    ],
+    "confidence_values": [
+      "high",
+      "medium",
+      "low"
+    ]
+  },
+  "review_policy": {
+    "approved": "Candidate label accepted",
+    "edited": "Manual label replaces the candidate",
+    "rejected": "Cluster is kept without a descriptive label"
+  },
+  "observed_review": {
+    "approved": 8,
+    "edited": 6,
+    "rejected": 1
+  }
+}

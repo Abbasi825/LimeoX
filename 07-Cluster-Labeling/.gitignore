@@ -1,0 +1,7 @@
+# Full cluster outputs
+Cluster_Data/
+
+# Notebook state and temporary files
+.ipynb_checkpoints/
+*.tmp
+*.log
