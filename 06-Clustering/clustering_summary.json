@@ -1,0 +1,1961 @@
+{
+  "run_id": "cl_20261202_165153",
+  "created_utc": "2026-12-02T16:57:54.782789+00:00",
+  "stage": "step6_clustering",
+  "input": {
+    "features_csv": "c:\\Users\\M.A Technologies\\Desktop\\LimeoX\\08-Clustering\\processed_data.csv",
+    "feature_run": "fe_20261201_042519",
+    "rows": 49944,
+    "reference_space": "embeddings_pca.npy (128-dim, L2-normalized, cosine)"
+  },
+  "methods": {
+    "centroid_based": "KMeans (k-means++, n_init=3) on PCA space and on UMAP space, K in [10, 12, 15, 18, 20, 25]",
+    "density_based": "HDBSCAN (eom) on UMAP(10-dim, n_neighbors=30, min_dist=0.0), (min_cluster_size, min_samples) in [(50, 10), (100, 10), (100, 30), (200, 30)]",
+    "why_umap": "Density methods high-dimensional (128-dim) space mein kamzor hote hain (distances ek jaisi lagti hain); UMAP local structure rakh kar dimensions kam karta hai."
+  },
+  "evaluation": {
+    "space": "sab methods ki metrics original embedding space (PCA, cosine) mein nikali gayin taake barabar comparison ho",
+    "metrics": [
+      "silhouette (sample 5000, cosine)",
+      "davies_bouldin",
+      "calinski_harabasz",
+      "intra_sim (mean cosine to centroid)",
+      "inter_centroid_sim",
+      "cluster size distribution",
+      "noise fraction (HDBSCAN)",
+      "nmi_vs_source_ref (sirf reference, selection mein use nahi)"
+    ],
+    "experiments": [
+      {
+        "method": "kmeans_pca",
+        "param": "K=10",
+        "n_clusters": 10,
+        "noise_frac": 0.0,
+        "silhouette": 0.0898,
+        "davies_bouldin": 3.9075,
+        "calinski_harabasz": 905.5624,
+        "intra_sim": 0.3645,
+        "inter_centroid_sim": -0.1094,
+        "min_size_frac": 0.0588,
+        "max_size_frac": 0.1525,
+        "size_cv": 0.3255,
+        "nmi_vs_source_ref": 0.4682,
+        "seconds": 8.1
+      },
+      {
+        "method": "kmeans_pca",
+        "param": "K=12",
+        "n_clusters": 12,
+        "noise_frac": 0.0,
+        "silhouette": 0.0982,
+        "davies_bouldin": 3.6814,
+        "calinski_harabasz": 845.1393,
+        "intra_sim": 0.3892,
+        "inter_centroid_sim": -0.0875,
+        "min_size_frac": 0.0568,
+        "max_size_frac": 0.1356,
+        "size_cv": 0.2889,
+        "nmi_vs_source_ref": 0.5046,
+        "seconds": 12.6
+      },
+      {
+        "method": "kmeans_pca",
+        "param": "K=15",
+        "n_clusters": 15,
+        "noise_frac": 0.0,
+        "silhouette": 0.0994,
+        "davies_bouldin": 3.6289,
+        "calinski_harabasz": 747.5302,
+        "intra_sim": 0.4102,
+        "inter_centroid_sim": -0.0669,
+        "min_size_frac": 0.0242,
+        "max_size_frac": 0.1193,
+        "size_cv": 0.2954,
+        "nmi_vs_source_ref": 0.512,
+        "seconds": 11.1
+      },
+      {
+        "method": "kmeans_pca",
+        "param": "K=18",
+        "n_clusters": 18,
+        "noise_frac": 0.0,
+        "silhouette": 0.1036,
+        "davies_bouldin": 3.6325,
+        "calinski_harabasz": 670.3631,
+        "intra_sim": 0.4263,
+        "inter_centroid_sim": -0.0536,
+        "min_size_frac": 0.0239,
+        "max_size_frac": 0.0842,
+        "size_cv": 0.2794,
+        "nmi_vs_source_ref": 0.5109,
+        "seconds": 12.3
+      },
+      {
+        "method": "kmeans_pca",
+        "param": "K=20",
+        "n_clusters": 20,
+        "noise_frac": 0.0,
+        "silhouette": 0.1034,
+        "davies_bouldin": 3.7238,
+        "calinski_harabasz": 622.8107,
+        "intra_sim": 0.433,
+        "inter_centroid_sim": -0.0458,
+        "min_size_frac": 0.0221,
+        "max_size_frac": 0.0716,
+        "size_cv": 0.2642,
+        "nmi_vs_source_ref": 0.4877,
+        "seconds": 12.7
+      },
+      {
+        "method": "kmeans_pca",
+        "param": "K=25",
+        "n_clusters": 25,
+        "noise_frac": 0.0,
+        "silhouette": 0.0883,
+        "davies_bouldin": 3.9075,
+        "calinski_harabasz": 536.0086,
+        "intra_sim": 0.4484,
+        "inter_centroid_sim": -0.0378,
+        "min_size_frac": 0.0236,
+        "max_size_frac": 0.0663,
+        "size_cv": 0.2935,
+        "nmi_vs_source_ref": 0.4855,
+        "seconds": 16.5
+      },
+      {
+        "method": "kmeans_umap",
+        "param": "K=10",
+        "n_clusters": 10,
+        "noise_frac": 0.0,
+        "silhouette": 0.0745,
+        "davies_bouldin": 4.1282,
+        "calinski_harabasz": 795.3979,
+        "intra_sim": 0.3453,
+        "inter_centroid_sim": -0.1075,
+        "min_size_frac": 0.0611,
+        "max_size_frac": 0.1746,
+        "size_cv": 0.3417,
+        "nmi_vs_source_ref": 0.5211,
+        "seconds": 2.8
+      },
+      {
+        "method": "kmeans_umap",
+        "param": "K=12",
+        "n_clusters": 12,
+        "noise_frac": 0.0,
+        "silhouette": 0.0594,
+        "davies_bouldin": 3.7962,
+        "calinski_harabasz": 705.8881,
+        "intra_sim": 0.3571,
+        "inter_centroid_sim": -0.0777,
+        "min_size_frac": 0.003,
+        "max_size_frac": 0.1745,
+        "size_cv": 0.5167,
+        "nmi_vs_source_ref": 0.5276,
+        "seconds": 2.7
+      },
+      {
+        "method": "kmeans_umap",
+        "param": "K=15",
+        "n_clusters": 15,
+        "noise_frac": 0.0,
+        "silhouette": 0.0694,
+        "davies_bouldin": 3.8041,
+        "calinski_harabasz": 652.8128,
+        "intra_sim": 0.386,
+        "inter_centroid_sim": -0.0588,
+        "min_size_frac": 0.003,
+        "max_size_frac": 0.127,
+        "size_cv": 0.4228,
+        "nmi_vs_source_ref": 0.5309,
+        "seconds": 3.2
+      },
+      {
+        "method": "kmeans_umap",
+        "param": "K=18",
+        "n_clusters": 18,
+        "noise_frac": 0.0,
+        "silhouette": 0.0573,
+        "davies_bouldin": 3.5995,
+        "calinski_harabasz": 576.0418,
+        "intra_sim": 0.3977,
+        "inter_centroid_sim": -0.0436,
+        "min_size_frac": 0.0004,
+        "max_size_frac": 0.0936,
+        "size_cv": 0.5199,
+        "nmi_vs_source_ref": 0.5464,
+        "seconds": 4.1
+      },
+      {
+        "method": "kmeans_umap",
+        "param": "K=20",
+        "n_clusters": 20,
+        "noise_frac": 0.0,
+        "silhouette": 0.0706,
+        "davies_bouldin": 3.8717,
+        "calinski_harabasz": 547.7798,
+        "intra_sim": 0.4085,
+        "inter_centroid_sim": -0.0428,
+        "min_size_frac": 0.003,
+        "max_size_frac": 0.0936,
+        "size_cv": 0.4901,
+        "nmi_vs_source_ref": 0.5355,
+        "seconds": 2.7
+      },
+      {
+        "method": "kmeans_umap",
+        "param": "K=25",
+        "n_clusters": 25,
+        "noise_frac": 0.0,
+        "silhouette": 0.0581,
+        "davies_bouldin": 4.0679,
+        "calinski_harabasz": 466.9297,
+        "intra_sim": 0.423,
+        "inter_centroid_sim": -0.0308,
+        "min_size_frac": 0.0004,
+        "max_size_frac": 0.0715,
+        "size_cv": 0.5098,
+        "nmi_vs_source_ref": 0.5246,
+        "seconds": 3.4
+      },
+      {
+        "method": "hdbscan_umap",
+        "param": "mcs=50,ms=10",
+        "n_clusters": 120,
+        "noise_frac": 0.3465,
+        "silhouette": 0.0896,
+        "davies_bouldin": 2.8717,
+        "calinski_harabasz": 121.3137,
+        "intra_sim": 0.5509,
+        "inter_centroid_sim": 0.0021,
+        "min_size_frac": 0.0015,
+        "max_size_frac": 0.1091,
+        "size_cv": 1.9411,
+        "nmi_vs_source_ref": 0.5488,
+        "seconds": 63.7
+      },
+      {
+        "method": "hdbscan_umap",
+        "param": "mcs=100,ms=10",
+        "n_clusters": 67,
+        "noise_frac": 0.3197,
+        "silhouette": 0.0946,
+        "davies_bouldin": 3.1225,
+        "calinski_harabasz": 197.266,
+        "intra_sim": 0.5233,
+        "inter_centroid_sim": -0.0019,
+        "min_size_frac": 0.003,
+        "max_size_frac": 0.1048,
+        "size_cv": 1.3893,
+        "nmi_vs_source_ref": 0.5761,
+        "seconds": 55.3
+      },
+      {
+        "method": "hdbscan_umap",
+        "param": "mcs=100,ms=30",
+        "n_clusters": 58,
+        "noise_frac": 0.3049,
+        "silhouette": 0.1009,
+        "davies_bouldin": 3.0587,
+        "calinski_harabasz": 222.0355,
+        "intra_sim": 0.5132,
+        "inter_centroid_sim": -0.0043,
+        "min_size_frac": 0.0029,
+        "max_size_frac": 0.1026,
+        "size_cv": 1.3134,
+        "nmi_vs_source_ref": 0.5866,
+        "seconds": 60.1
+      },
+      {
+        "method": "hdbscan_umap",
+        "param": "mcs=200,ms=30",
+        "n_clusters": 28,
+        "noise_frac": 0.2091,
+        "silhouette": 0.0964,
+        "davies_bouldin": 3.2698,
+        "calinski_harabasz": 394.5761,
+        "intra_sim": 0.4551,
+        "inter_centroid_sim": -0.015,
+        "min_size_frac": 0.0053,
+        "max_size_frac": 0.1052,
+        "size_cv": 0.8587,
+        "nmi_vs_source_ref": 0.6036,
+        "seconds": 57.1
+      }
+    ]
+  },
+  "decision": {
+    "final_method": "kmeans_pca",
+    "final_k": 15,
+    "selection": "auto: silhouette + Davies-Bouldin ranks (allowed K range, size limits)",
+    "rule": "allowed K (10, 15); min cluster >= 0.5%, max <= 25% of data; rank = rank(silhouette desc) + rank(Davies-Bouldin asc)",
+    "note": "Silhouette/DBI aksar kam K ko pasand karte hain; final K ko manual inspection (profiles) se confirm karna zaroori hai. Override: FINAL_METHOD/FINAL_K.",
+    "stability_ari_across_seeds": 0.8296,
+    "hdbscan_second_opinion": {
+      "config": "mcs=200,ms=30",
+      "clusters": 28,
+      "noise_frac": 0.2091,
+      "nmi_with_final": 0.713
+    }
+  },
+  "uncertain_handling": {
+    "definition": "margin = (cosine to own centroid) - (cosine to best other centroid); sab se kam 10% articles -> cluster_id = -1",
+    "margin_threshold": 0.02537,
+    "uncertain_count": 4995,
+    "share_of_hdbscan_noise_also_uncertain": 0.1837,
+    "kept_in_file": "haan, cluster_assigned column mein nearest cluster, cluster_status = uncertain"
+  },
+  "final_clusters": {
+    "n_clusters": 15,
+    "assigned": 44949,
+    "uncertain": 4995,
+    "sizes": {
+      "0": 4674,
+      "1": 3717,
+      "2": 3384,
+      "3": 3333,
+      "4": 3462,
+      "5": 3342,
+      "6": 2970,
+      "7": 3289,
+      "8": 3125,
+      "9": 2826,
+      "10": 2199,
+      "11": 2569,
+      "12": 2693,
+      "13": 2165,
+      "14": 1201
+    },
+    "metrics_on_assigned": {
+      "noise_frac": 0.1,
+      "min_size_frac": 0.0267,
+      "max_size_frac": 0.104,
+      "size_cv": 0.2569,
+      "silhouette": 0.1218,
+      "davies_bouldin": 3.4146,
+      "calinski_harabasz": 746.1989,
+      "intra_sim": 0.4302,
+      "inter_centroid_sim": -0.0669,
+      "nmi_vs_source_ref": 0.5595
+    },
+    "labels": [
+      {
+        "cluster_id": 0,
+        "label": "Technology Companies",
+        "review_status": "approved",
+        "size": 5959
+      },
+      {
+        "cluster_id": 1,
+        "label": "Film, TV and Music",
+        "review_status": "edited",
+        "size": 4400
+      },
+      {
+        "cluster_id": 2,
+        "label": "Health and Medicine",
+        "review_status": "edited",
+        "size": 3992
+      },
+      {
+        "cluster_id": 3,
+        "label": "Climate Policy",
+        "review_status": "approved",
+        "size": 3496
+      },
+      {
+        "cluster_id": 4,
+        "label": "Food and Recipes",
+        "review_status": "edited",
+        "size": 3482
+      },
+      {
+        "cluster_id": 5,
+        "label": "sports",
+        "review_status": "approved",
+        "size": 3461
+      },
+      {
+        "cluster_id": 6,
+        "label": "Travel Guides",
+        "review_status": "approved",
+        "size": 3355
+      },
+      {
+        "cluster_id": 7,
+        "label": "cars",
+        "review_status": "approved",
+        "size": 3295
+      },
+      {
+        "cluster_id": 8,
+        "label": "Education",
+        "review_status": "approved",
+        "size": 3193
+      },
+      {
+        "cluster_id": 9,
+        "label": "U.S. Politics",
+        "review_status": "edited",
+        "size": 3069
+      },
+      {
+        "cluster_id": 10,
+        "label": "Crime and Legal News",
+        "review_status": "edited",
+        "size": 2932
+      },
+      {
+        "cluster_id": 11,
+        "label": "Video Games",
+        "review_status": "approved",
+        "size": 2766
+      },
+      {
+        "cluster_id": 12,
+        "label": "Islam",
+        "review_status": "approved",
+        "size": 2715
+      },
+      {
+        "cluster_id": 13,
+        "label": "Space and Astronomy",
+        "review_status": "edited",
+        "size": 2620
+      },
+      {
+        "cluster_id": 14,
+        "label": null,
+        "review_status": "rejected",
+        "size": 1209
+      }
+    ]
+  },
+  "cluster_profiles": [
+    {
+      "cluster_id": 0,
+      "size": 4674,
+      "share": 0.0936,
+      "avg_intra_sim": 0.353,
+      "representative_article_ids": [
+        3693,
+        10682,
+        10997,
+        10968,
+        27294
+      ],
+      "representative_titles": [
+        "What's driving iPhone 4 sales?",
+        "Evernote Market Has Sold $12M In Products Since Launch",
+        "This Week in Apps: TikTok shops for advertisers, Microsoft makes app store changes, Apple's apps get",
+        "As BNPL startups raise, a look at Klarna, Affirm and Afterpay earnings",
+        "Small businesses turn their backs on Black Friday - this is why 2m are opting out"
+      ],
+      "top_source_domains": {
+        "techcrunch.com": 0.134,
+        "www.theverge.com": 0.096,
+        "www.entrepreneur.com": 0.074
+      },
+      "source_category_mix_reference": {
+        "business": 0.299,
+        "technology": 0.295,
+        "news": 0.091
+      },
+      "top_terms": [
+        "company",
+        "new",
+        "million",
+        "apple",
+        "amazon",
+        "google",
+        "billion",
+        "year",
+        "price",
+        "sale"
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "size": 3717,
+      "share": 0.0744,
+      "avg_intra_sim": 0.3613,
+      "representative_article_ids": [
+        12256,
+        24657,
+        35805,
+        1410,
+        2121
+      ],
+      "representative_titles": [
+        "The Fantastic Four",
+        "10 Films We're Excited About At Cannes 2014",
+        "'Bad Times At The El Royale' Is A Twisty, Neon-Lit Neo-Noir",
+        "'American Horror Story: Apocalypse' Adds Familiar Faces To Cast",
+        "Michael Cieply: Searching For The Jewish Soul In The Academy's 'Hollywoodland'"
+      ],
+      "top_source_domains": {
+        "deadline.com": 0.197,
+        "www.rollingstone.com": 0.184,
+        "variety.com": 0.179
+      },
+      "source_category_mix_reference": {
+        "entertainment": 0.561,
+        "gaming": 0.133,
+        "politics": 0.055
+      },
+      "top_terms": [
+        "film",
+        "new",
+        "series",
+        "album",
+        "star",
+        "season",
+        "movie",
+        "tv",
+        "says",
+        "music"
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "size": 3384,
+      "share": 0.0678,
+      "avg_intra_sim": 0.365,
+      "representative_article_ids": [
+        25729,
+        25886,
+        41683,
+        26154,
+        25803
+      ],
+      "representative_titles": [
+        "Can medication tame chronic inflammation?",
+        "Is exercise really medicine?",
+        "Biochemical Signals Associated With Atherosclerosis May Damage Other Organs",
+        "Study links certain medications to a higher risk of dementia",
+        "Can you sidestep Alzheimer's disease?"
+      ],
+      "top_source_domains": {
+        "www.medicalnewstoday.com": 0.23,
+        "www.harvardhealth.org": 0.217,
+        "www.sciencedaily.com": 0.139
+      },
+      "source_category_mix_reference": {
+        "healthcare": 0.594,
+        "science": 0.145,
+        "news": 0.059
+      },
+      "top_terms": [
+        "people",
+        "cancer",
+        "symptoms",
+        "disease",
+        "health",
+        "risk",
+        "treatment",
+        "blood",
+        "study",
+        "cause"
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "size": 3333,
+      "share": 0.0667,
+      "avg_intra_sim": 0.438,
+      "representative_article_ids": [
+        5117,
+        4902,
+        5409,
+        36377,
+        4997
+      ],
+      "representative_titles": [
+        "Today's Climate: November 13, 2009",
+        "Today's Climate: June 1, 2009",
+        "Today's Climate: June 30, 2010",
+        "We Know How to Cut Climate Pollution But Need Political Will",
+        "Today's Climate: November 6, 2009"
+      ],
+      "top_source_domains": {
+        "insideclimatenews.org": 0.149,
+        "earth.org": 0.143,
+        "www.nrdc.org": 0.124
+      },
+      "source_category_mix_reference": {
+        "environment": 0.732,
+        "science": 0.074,
+        "politics": 0.043
+      },
+      "top_terms": [
+        "climate",
+        "energy",
+        "climate change",
+        "change",
+        "emissions",
+        "global",
+        "carbon",
+        "water",
+        "world",
+        "oil"
+      ]
+    },
+    {
+      "cluster_id": 4,
+      "size": 3462,
+      "share": 0.0693,
+      "avg_intra_sim": 0.4945,
+      "representative_article_ids": [
+        3463,
+        3068,
+        3030,
+        23855,
+        3227
+      ],
+      "representative_titles": [
+        "Creamy Chicken and Broccoli Stuffed Shells",
+        "Mexican Chipotle and Smoked Pork Stew with Chorizo and Buttercup Squash",
+        "Banana Muffins with Raspberries",
+        "White Chicken Chili",
+        "Stuffed Macaroni and Cheese Pie with Herbed Topping"
+      ],
+      "top_source_domains": {
+        "food52.com": 0.191,
+        "www.epicurious.com": 0.182,
+        "www.tasteofhome.com": 0.171
+      },
+      "source_category_mix_reference": {
+        "food": 0.84,
+        "news": 0.036,
+        "healthcare": 0.018
+      },
+      "top_terms": [
+        "recipe",
+        "food",
+        "chicken",
+        "make",
+        "recipes",
+        "sauce",
+        "flavor",
+        "sweet",
+        "dish",
+        "best"
+      ]
+    },
+    {
+      "cluster_id": 5,
+      "size": 3342,
+      "share": 0.0669,
+      "avg_intra_sim": 0.467,
+      "representative_article_ids": [
+        41004,
+        9818,
+        43374,
+        41049,
+        17239
+      ],
+      "representative_titles": [
+        "Jeremy Maclin, DeSean Jackson Active Sunday: Fantasy Implications",
+        "Fantasy Football Waiver Wire Week 16: Adonai Mitchell and Troy Franklin rebound",
+        "Grades: Detroit Lions Defense Falls Apart, Coaches Falter",
+        "Brandon Marshall Held Out Of Endzone In Fantasy",
+        "Top Fantasy Pickups For NFL Week 4"
+      ],
+      "top_source_domains": {
+        "bleacherreport.com": 0.201,
+        "www.nbcsports.com": 0.197,
+        "www.sbnation.com": 0.194
+      },
+      "source_category_mix_reference": {
+        "sports": 0.829,
+        "news": 0.068,
+        "business": 0.039
+      },
+      "top_terms": [
+        "game",
+        "season",
+        "nfl",
+        "team",
+        "week",
+        "win",
+        "coach",
+        "injury",
+        "games",
+        "year"
+      ]
+    },
+    {
+      "cluster_id": 6,
+      "size": 2970,
+      "share": 0.0595,
+      "avg_intra_sim": 0.404,
+      "representative_article_ids": [
+        35117,
+        40241,
+        30972,
+        35040,
+        23227
+      ],
+      "representative_titles": [
+        "My Favorite Cheesy Tourist Activities and Why I Love Them",
+        "8 ways to find more adventure when you travel",
+        "CÃ ́te d'Azur Travel Tips & Advice",
+        "How to Travel Anywhere in the World for $1,000",
+        "5 Ways Not to Be Lonely When Traveling Alone on Business"
+      ],
+      "top_source_domains": {
+        "www.roughguides.com": 0.148,
+        "www.nomadicmatt.com": 0.147,
+        "www.cntraveler.com": 0.139
+      },
+      "source_category_mix_reference": {
+        "travel": 0.809,
+        "news": 0.057,
+        "business": 0.024
+      },
+      "top_terms": [
+        "travel",
+        "best",
+        "guide",
+        "city",
+        "travel guide",
+        "trip",
+        "points",
+        "attractions",
+        "visit",
+        "hotel"
+      ]
+    },
+    {
+      "cluster_id": 7,
+      "size": 3289,
+      "share": 0.0659,
+      "avg_intra_sim": 0.5347,
+      "representative_article_ids": [
+        30071,
+        47655,
+        47675,
+        15290,
+        15493
+      ],
+      "representative_titles": [
+        "Triumph TR6, Datsun 240Z, 911 GT2 RS: The Biggest Suckers On Bring A Trailer This Week",
+        "Mercedes-AMG E63 S review: BMW M5 rival tested Reviews 2026",
+        "Mercedes SLC 180 review: £32k roadster tested Reviews 2026",
+        "2022 Aston Martin Vantage Review, Pricing, and Specs",
+        "Some Kind of Monster: This 1153-HP EV Four-Door Sedan Wants to Chomp on You"
+      ],
+      "top_source_domains": {
+        "www.topgear.com": 0.214,
+        "www.carscoops.com": 0.197,
+        "www.jalopnik.com": 0.149
+      },
+      "source_category_mix_reference": {
+        "automotive": 0.883,
+        "technology": 0.036,
+        "science": 0.02
+      },
+      "top_terms": [
+        "car",
+        "new",
+        "electric",
+        "engine",
+        "mercedes",
+        "model",
+        "review",
+        "cars",
+        "mph",
+        "drive"
+      ]
+    },
+    {
+      "cluster_id": 8,
+      "size": 3125,
+      "share": 0.0626,
+      "avg_intra_sim": 0.4755,
+      "representative_article_ids": [
+        21872,
+        20693,
+        22640,
+        21735,
+        20961
+      ],
+      "representative_titles": [
+        "A Teacher's Quest to Teach 'College Success'",
+        "Student Voice in the Edtech Conversation: More Measured Than You'd Think",
+        "Teachers a Key Source of Common-Core Curricula, Study Finds",
+        "Learning Supports: The Missing Component in School Improvement (Opinion)",
+        "Future-Proofing College by Embracing 'Purpose Learning'"
+      ],
+      "top_source_domains": {
+        "www.edweek.org": 0.294,
+        "www.edsurge.com": 0.293,
+        "www.insidehighered.com": 0.246
+      },
+      "source_category_mix_reference": {
+        "education": 0.833,
+        "business": 0.039,
+        "politics": 0.038
+      },
+      "top_terms": [
+        "students",
+        "education",
+        "school",
+        "teachers",
+        "schools",
+        "says",
+        "learning",
+        "college",
+        "opinion",
+        "student"
+      ]
+    },
+    {
+      "cluster_id": 9,
+      "size": 2826,
+      "share": 0.0566,
+      "avg_intra_sim": 0.4226,
+      "representative_article_ids": [
+        14935,
+        45760,
+        48252,
+        7817,
+        35495
+      ],
+      "representative_titles": [
+        "House Republicans",
+        "The Best Way to Fight Back Against Trump",
+        "Trump's infrastructure plan looked like an easy bipartisan win. Not anymore.",
+        "Democrats Entangle DeLay in Verbal War",
+        "Week In Politics: A Tariff Cease-Fire With EU And A Push To Impeach Rod Rosenstein"
+      ],
+      "top_source_domains": {
+        "rollcall.com": 0.139,
+        "www.nationalreview.com": 0.112,
+        "www.thenation.com": 0.087
+      },
+      "source_category_mix_reference": {
+        "politics": 0.552,
+        "business": 0.103,
+        "healthcare": 0.086
+      },
+      "top_terms": [
+        "trump",
+        "president",
+        "says",
+        "house",
+        "democrats",
+        "donald",
+        "donald trump",
+        "gop",
+        "election",
+        "senate"
+      ]
+    },
+    {
+      "cluster_id": 10,
+      "size": 2199,
+      "share": 0.044,
+      "avg_intra_sim": 0.3727,
+      "representative_article_ids": [
+        7737,
+        16563,
+        16447,
+        27540,
+        22324
+      ],
+      "representative_titles": [
+        "Likely Sarcastic Facebook Post Can't Justify Arrest of Author for Threats",
+        "Harvey Workers Thwart Child Abduction Attempt",
+        "Arrest Made In Fatal Road Rage Case On I-81",
+        "Trump ally Roger Stone set to appear in court over Instagram 'threat' - follow live updates",
+        "Strip-Search Case Clarifies Scope of School Officials' Power, Liability"
+      ],
+      "top_source_domains": {
+        "www.cbsnews.com": 0.088,
+        "reason.com": 0.077,
+        "www.npr.org": 0.067
+      },
+      "source_category_mix_reference": {
+        "politics": 0.209,
+        "news": 0.161,
+        "technology": 0.122
+      },
+      "top_terms": [
+        "police",
+        "says",
+        "court",
+        "case",
+        "law",
+        "people",
+        "judge",
+        "say",
+        "arrested",
+        "federal"
+      ]
+    },
+    {
+      "cluster_id": 11,
+      "size": 2569,
+      "share": 0.0514,
+      "avg_intra_sim": 0.4169,
+      "representative_article_ids": [
+        38099,
+        37972,
+        26528,
+        24881,
+        26909
+      ],
+      "representative_titles": [
+        "PlayStation Plus subscribers get a bunch of bangers and a random Indiana Jones game in January",
+        "Diablo 4 Season of Witchcraft, Final Fantasy 7 Rebirth on PC, and other new games out this week",
+        "gamescom Opening Night Live 2025: Everything Announced",
+        "Final Fantasy 7 Remake reportedly coming to PS5 and PC with new story content",
+        "The Best PlayStation Game of 2025"
+      ],
+      "top_source_domains": {
+        "www.pcgamer.com": 0.185,
+        "www.gamesradar.com": 0.178,
+        "www.ign.com": 0.158
+      },
+      "source_category_mix_reference": {
+        "gaming": 0.751,
+        "technology": 0.128,
+        "entertainment": 0.039
+      },
+      "top_terms": [
+        "game",
+        "games",
+        "new",
+        "series",
+        "nintendo",
+        "players",
+        "release",
+        "steam",
+        "pc",
+        "set"
+      ]
+    },
+    {
+      "cluster_id": 12,
+      "size": 2693,
+      "share": 0.0539,
+      "avg_intra_sim": 0.5029,
+      "representative_article_ids": [
+        8648,
+        29021,
+        5700,
+        12952,
+        5938
+      ],
+      "representative_titles": [
+        "How to Understand the Development of Islam in the Modern World?",
+        "Belonging to the Islamic Ummah",
+        "The Myth of the Naturally Good Muslim",
+        "How does Islam make better human beings?",
+        "IOK Ramadan: The Weight of the Qur'an | Keys To The Divine Compass [Ep28]"
+      ],
+      "top_source_domains": {
+        "yaqeeninstitute.org": 0.16,
+        "productivemuslim.com": 0.144,
+        "aboutislam.net": 0.136
+      },
+      "source_category_mix_reference": {
+        "islam": 0.911,
+        "politics": 0.03,
+        "news": 0.015
+      },
+      "top_terms": [
+        "allah",
+        "muslim",
+        "ramadan",
+        "islam",
+        "muslims",
+        "islamic",
+        "al",
+        "prophet",
+        "shaykh",
+        "qur"
+      ]
+    },
+    {
+      "cluster_id": 13,
+      "size": 2165,
+      "share": 0.0433,
+      "avg_intra_sim": 0.3888,
+      "representative_article_ids": [
+        30741,
+        42630,
+        30752,
+        44027,
+        30769
+      ],
+      "representative_titles": [
+        "Researchers just found more than 1,000 new solar system objects hiding in plain sight",
+        "Found: Earth's Cousin?",
+        "Ethereal structure in the sky rivals 'Pillars of Creation' — Space photo of the week",
+        "Vote Now! Best Space Stories of the Week – June 21, 2014",
+        "Space photo of the week: A cosmic butterfly emerges from a star's slow death"
+      ],
+      "top_source_domains": {
+        "www.space.com": 0.299,
+        "www.livescience.com": 0.206,
+        "www.scientificamerican.com": 0.12
+      },
+      "source_category_mix_reference": {
+        "science": 0.731,
+        "technology": 0.067,
+        "healthcare": 0.061
+      },
+      "top_terms": [
+        "space",
+        "earth",
+        "moon",
+        "nasa",
+        "scientists",
+        "new",
+        "mission",
+        "years",
+        "solar",
+        "light"
+      ]
+    },
+    {
+      "cluster_id": 14,
+      "size": 1201,
+      "share": 0.024,
+      "avg_intra_sim": 0.5334,
+      "representative_article_ids": [
+        14214,
+        14036,
+        14415,
+        14121,
+        13913
+      ],
+      "representative_titles": [
+        "BBC.com Content Index for November 2, 2025",
+        "BBC.com Content Index for April 26, 2025",
+        "BBC.com Content Index for May 31, 2026",
+        "BBC.com Content Index for July 24, 2025",
+        "BBC.com Content Index for December 11, 2024"
+      ],
+      "top_source_domains": {
+        "www.bbc.com": 0.608,
+        "www.independent.co.uk": 0.138,
+        "sports.yahoo.com": 0.047
+      },
+      "source_category_mix_reference": {
+        "news": 0.746,
+        "sports": 0.174,
+        "entertainment": 0.02
+      },
+      "top_terms": [
+        "bbc",
+        "content index",
+        "bbc com",
+        "com content",
+        "index",
+        "com",
+        "content",
+        "league",
+        "cup",
+        "england"
+      ]
+    }
+  ],
+  "labeling": {
+    "stage": "step7_cluster_labeling",
+    "updated_at_utc": "2026-12-03T05:53:50.315425+00:00",
+    "cluster_run": "cl_20261202_165153",
+    "provider": "Local Ollama HTTP chat API",
+    "model_id": "qwen3:1.7b",
+    "methodology": "Sample 8 distinct confident articles per cluster (4 nearest to the centroid by intra_sim, 4 random), including titles and summaries, and include the cluster top TF-IDF terms in the prompt. Ask the local LLM for a broad category label (2-4 words) that fits most articles, plus common topic, rationale, and confidence. source_category is not sent to the model; samples are sent only to the configured Ollama API. Labels are then reviewed manually (approved / edited / rejected).",
+    "representative_sample_size": 8,
+    "review_file": "C:\\Users\\M.A Technologies\\Desktop\\LimeoX\\09-Cluster-Labeling\\cluster_labels_review.csv",
+    "ground_truth_ready": true,
+    "manual_review_instructions": "Inspect labels and article samples in cluster_labels_review.csv. Set review_status=approved to accept candidate_label; use edited and fill manual_label to change it; use rejected to withhold it. Rerun this cell to apply edits. Pending candidates are not ground truth.",
+    "clusters": [
+      {
+        "cluster_id": 0,
+        "label": "Technology Companies",
+        "candidate_label": "Technology Companies",
+        "common_topic": "News about tech companies, their products, and market activities.",
+        "rationale": "The cluster includes articles about company sales, product launches, financial figures, and industry trends related to technology firms like Apple, Amazon, Google, and others.",
+        "confidence": "high",
+        "review_status": "approved",
+        "cluster_size": 5959,
+        "assigned_size": 4674,
+        "uncertain_size": 1285,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples; candidate label fits the majority topic.",
+        "representative_articles": [
+          {
+            "article_id": "3693",
+            "title": "What's driving iPhone 4 sales?",
+            "summary": "Morgan Stanley analyst Katy Huberty says 50% upgrade rate will be more than 50%. Analyst: Redesigned hardware with many new important features, \"Stickiness\" of the installed base due to App store and iTunes. Analyst says AT&T's introduction of tiered"
+          },
+          {
+            "article_id": "10682",
+            "title": "Evernote Market Has Sold $12M In Products Since Launch",
+            "summary": "Evernote CEO Phil Libin gave us an update on the company's digital marketplace for productivity hardware and accessories. He said that 50% of revenue from the Market comes from buyers making their first purchase. Business users are three times more l"
+          },
+          {
+            "article_id": "10997",
+            "title": "This Week in Apps: TikTok shops for advertisers, Microsoft makes app store changes, Apple's apps get reviews",
+            "summary": "This Week in Apps recaps the latest in mobile OS news, mobile applications and the overall app economy. The app industry continues to grow, with a record 218 billion downloads and $143 billion in global consumer spend in 2020. In 2019, mobile-first c"
+          },
+          {
+            "article_id": "10968",
+            "title": "As BNPL startups raise, a look at Klarna, Affirm and Afterpay earnings",
+            "summary": "As e-commerce market grows, startups are racing to help online retailers sell larger items. Via BNPL, consumers turn a one-time purchase into a limited string of regular payments. Terms vary, but the space is very active, but we do have visible resul"
+          },
+          {
+            "article_id": "37396",
+            "title": "Samsung's new 970 Evo Plus SSDs tout faster speeds at lower prices than 970 Pro",
+            "summary": "Samsung’s new 970 Evo Plus drives are rated to deliver sequential read speeds of up to 3,500MB/s. Samsung is using 96-layer 3D NAND flash memory chips, which is the fifth generation of 3D flash memory. The new 970Evo Plus is available in capacities u"
+          },
+          {
+            "article_id": "34346",
+            "title": "U.S. Cellular Field may get a name change next year",
+            "summary": "U.S. Cellular is selling some of its business units to Sprint/Nextel, and exiting the Chicago market. There has been no word yet from the team on the future of the name of the stadium."
+          },
+          {
+            "article_id": "47051",
+            "title": "Microsoft's head of comms is leaving after almost 20 years",
+            "summary": "Frank Shaw is leaving Microsoft after 17 years as chief communications officer. Shaw has been at the heart of Microsoft's communications since 1997. He's well-respected across the public relations industry, and PRWeek recently named him number one on"
+          },
+          {
+            "article_id": "10584",
+            "title": "YC Grad & Esther Dyson-Backed Eligible Wants To Be The Stripe For Healthcare Transactions",
+            "summary": "Y Combinator-backed Eligible Wants to be the Stripe for Healthcare Transactions. Eligible is a San Francisco-based startup and member of Y ComBitBit's most recent batch. The goal is to pull down barriers that restrict the interoperability of disparat"
+          }
+        ]
+      },
+      {
+        "cluster_id": 1,
+        "label": "Film, TV and Music",
+        "candidate_label": "film and television",
+        "common_topic": "A mix of film, TV series, music, and commentary tracks featuring stars, new releases, and notable actors.",
+        "rationale": "The cluster includes articles about films, TV shows, music albums, and commentary tracks with frequent mentions of star power, new content, and popular franchises.",
+        "confidence": "high",
+        "review_status": "edited",
+        "cluster_size": 4400,
+        "assigned_size": 3717,
+        "uncertain_size": 683,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples. The eight samples cover film, television, and music; the old label omitted music.",
+        "representative_articles": [
+          {
+            "article_id": "12256",
+            "title": "The Fantastic Four",
+            "summary": "The extras on this disc aren't so fantastic. Michael Chiklis' engaging presence makes the commentary track a low-key pleasure. Jessica Alba and Ioan Gruffudd don't add much to the party."
+          },
+          {
+            "article_id": "24657",
+            "title": "10 Films We're Excited About At Cannes 2014",
+            "summary": "Ryan Gosling's directorial debut sounds dark, weird and, er, dark. Steve Carell stars as a man who murdered his Olympic wrestler friend. The Rover promises gritty outback thrills courtesy of Animal Kingdom director David Michôd and Robert Pattinson."
+          },
+          {
+            "article_id": "35805",
+            "title": "'Bad Times At The El Royale' Is A Twisty, Neon-Lit Neo-Noir",
+            "summary": "Jeff Bridges, Chris Hemsworth, Cynthia Erivo star. Director Drew Goddard uses melodramatic plot twists and grisly violence."
+          },
+          {
+            "article_id": "1410",
+            "title": "'American Horror Story: Apocalypse' Adds Familiar Faces To Cast",
+            "summary": "Taissa Farmiga, Gabourey Sidibe, Lily Rabe, Frances Conroy and Stevie Nicks join Jessica Lange. The new season is set to premiere September 12."
+          },
+          {
+            "article_id": "12863",
+            "title": "Anne Hathaway to Star in Paramount+ True Crime Series 'Fear Not' From Bash Doran",
+            "summary": "Anne Hathaway to star in Paramount+ True Crime series \"Fear Not\" Bash Doran is writing the series adaptation. The limited series is based on a true crime story. It will be one of the few TV starring roles Hathaway has had in her career."
+          },
+          {
+            "article_id": "35605",
+            "title": "Aaron Lee Tasjan's 'Karma For Cheap' Forms An Expansive Bond With Classic Rock",
+            "summary": "Tasjan is a lifelong student of cool rock moves, and could fit the every-rocker part if he weren't such an oddball. Unlike many millennials, who embrace George Harrison as their Fab, Tasjan takes Paul McCartney as his muse."
+          },
+          {
+            "article_id": "40206",
+            "title": "The Pursuit of Happyness",
+            "summary": "Smith plays Chris Gardner, a San Francisco salesman trying to unload bulky bone scanners. His depressed wife, Linda, splits for New York, leaving him and their five-year-old son, Christopher. Smith wins our hearts without losing his dignity."
+          },
+          {
+            "article_id": "32390",
+            "title": "Exclusive video: Kithkin's Soundtrack for the Apocalypse:",
+            "summary": "Kithkin is the band from the fictional Cascadia region of Cascadians. Their debut album, Rituals, Trances & Ecstasies for Humans in the Face of Collapse, is out May 20. The band was inspired by a philosophical novel by Daniel Quinn that reframes civi"
+          }
+        ]
+      },
+      {
+        "cluster_id": 2,
+        "label": "Health and Medicine",
+        "candidate_label": "health issues",
+        "common_topic": "Articles discuss health conditions, risks, treatments, and related factors affecting human well-being.",
+        "rationale": "The cluster includes topics like cancer, disease, symptoms, treatment, risk, and health-related discussions across various contexts.",
+        "confidence": "high",
+        "review_status": "edited",
+        "cluster_size": 3992,
+        "assigned_size": 3384,
+        "uncertain_size": 608,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples. The samples span prevention, conditions, treatment, and health risks; the old name was vague.",
+        "representative_articles": [
+          {
+            "article_id": "25729",
+            "title": "Can medication tame chronic inflammation?",
+            "summary": "Many diseases are marked by chronic inflammation, the persistent activation of the immune system. Chronic inflammation can be triggered by any number of inflammatory diseases, such as rheumatoid arthritis. Being sedentary, smoking, eating an unhealth"
+          },
+          {
+            "article_id": "25886",
+            "title": "Is exercise really medicine?",
+            "summary": "Exercise can prevent the development of heart disease, stroke, type 2 diabetes, breast and colon cancer, depression, and falls. Physical activity improves sleep, endurance, and sexual activity. Some scientists believe exercise is often as effective a"
+          },
+          {
+            "article_id": "41683",
+            "title": "Biochemical Signals Associated With Atherosclerosis May Damage Other Organs",
+            "summary": "Study could lead to new targets for developing drugs that could help prevent or reduce chemical changes that appear to accompany heart disease, the number one cause of death in the U.S."
+          },
+          {
+            "article_id": "26154",
+            "title": "Study links certain medications to a higher risk of dementia",
+            "summary": "Anticholinergic medications are used to treat a wide variety of conditions. But experts say study limitations may cloud the results."
+          },
+          {
+            "article_id": "31944",
+            "title": "Inflammatory arthritis: What are the different types?",
+            "summary": "Inflammatory arthritis occurs when the body's immune system releases inflammatory chemicals. The inflammation results in swelling, pain, increased fluid in the joint, muscle loss, and damage to the bones and cartilage. This article looks at the types"
+          },
+          {
+            "article_id": "31371",
+            "title": "Medicare and adult diapers: Coverage, supplies, and costs",
+            "summary": "Original Medicare does not cover adult diapers except for use in long-term care facilities. Some Medicare Advantage plans may offer coverage for over-the-counter supplies, including adult diapers. Alternatively, Medicaid will pay for adult diapers if"
+          },
+          {
+            "article_id": "26226",
+            "title": "Tuberculosis",
+            "summary": "Many millions of people worldwide are infected with tuberculosis. Inactive TB is inactive (latent) and cannot be transmitted to others. If the body's immune system weakens, tuberculosis can become active and cause disease. One-time exposure to someon"
+          },
+          {
+            "article_id": "40014",
+            "title": "Is 'Quiet Quitting' Still a Thing? What to Do If You've Found Yourself Unfulfilled At Work",
+            "summary": "? What do you know if you're doing just that, maybe even subconsciously? According to a 2022 survey by the U.S. Census Bureau, more than half of younger workers support the idea of \"quiet quitting\""
+          }
+        ]
+      },
+      {
+        "cluster_id": 3,
+        "label": "Climate Policy",
+        "candidate_label": "Climate Policy",
+        "common_topic": "Policy initiatives, emissions reduction, and international climate agreements related to energy and environmental protection.",
+        "rationale": "The cluster includes articles about U.S. policy on carbon emissions, global climate deals, coal usage, emission reductions, and regulatory actions in response to environmental issues.",
+        "confidence": "high",
+        "review_status": "approved",
+        "cluster_size": 3496,
+        "assigned_size": 3333,
+        "uncertain_size": 163,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples; candidate label fits the majority topic.",
+        "representative_articles": [
+          {
+            "article_id": "5117",
+            "title": "Today's Climate: November 13, 2009",
+            "summary": "US Weighs backing backing Interim Global Climate Deal. 14 Senators want more carbon permits for utilities run on coal. Brazil: 45% reduction in Amazon deforestation over the past year. Study finds Greenland ice losses are accelerating and nudging up "
+          },
+          {
+            "article_id": "4902",
+            "title": "Today's Climate: June 1, 2009",
+            "summary": "U.S. policy on curbing carbon emissions is crucial for a global climate deal, India says. 70 science academies warn governments that climate change is turning oceans more acid. CDM to investigate new rules that would allow carbon capture and storage "
+          },
+          {
+            "article_id": "5409",
+            "title": "Today's Climate: June 30, 2010",
+            "summary": "EPA finalizes CO2 rule on mines, landfills to report greenhouse gas emissions. U.S. accepts help from 12 countries and international organizations in dealing with Gulf oil spill. Bucyrus International hopes Obama intervenes to save $600 million coal "
+          },
+          {
+            "article_id": "36377",
+            "title": "We Know How to Cut Climate Pollution But Need Political Will",
+            "summary": "To do its part in mitigating climate change, the United States must drastically reduce carbon pollution by 2050. Energy efficiency plays a huge role by providing ways to cut both energy use and greenhouse gas emissions in half over the next three dec"
+          },
+          {
+            "article_id": "36659",
+            "title": "Trump's War on Wind Energy Intensifies",
+            "summary": "Department of Interior announced a third taxpayer-funded payoff to a company so that it will not produce much-needed offshore wind energy. Electricity from those leases could power 3 million homes. This follows two similar payouts, bringing the total"
+          },
+          {
+            "article_id": "6349",
+            "title": "Vietnam makes a big push for coal, while pledging to curb emissions",
+            "summary": "Vietnam's current energy plan calls for more than half of electricity production to come from coal by 2030, compared to around a third as of 2015. In the same time period, Vietnam has also pledged to reduce emissions by 25 percent compared to busines"
+          },
+          {
+            "article_id": "19689",
+            "title": "Daily Court Digest: Major environment orders (April 9, 2025)",
+            "summary": "The Supreme Court directed the Bhopal Municipal Corporation (BMC) to submit a compliance report on the Adampur landfill site. The National Environmental Engineering Research Institute (NEERI) would inspect the relevant sites and submit a detailed rep"
+          },
+          {
+            "article_id": "16620",
+            "title": "Udall Announces Legislation In Wake Of Mine Waste Spill",
+            "summary": "U.S. Sen. Tom Udall, D-New Mexico, outlines proposal during conference call with reporters. Main focus would be compensating communities affected by the spill. Udall indicates more legislation aimed at reforming antiquated mining laws would follow."
+          }
+        ]
+      },
+      {
+        "cluster_id": 4,
+        "label": "Food and Recipes",
+        "candidate_label": "food recipes",
+        "common_topic": "A collection of recipes that focus on cooking and flavor enhancement using various ingredients like chicken, sauce, and dish preparation.",
+        "rationale": "The cluster contains multiple articles about food-related topics, including recipe creation, flavors, and meal preparations.",
+        "confidence": "high",
+        "review_status": "edited",
+        "cluster_size": 3482,
+        "assigned_size": 3462,
+        "uncertain_size": 20,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples. The samples are recipes and food/cuisine articles; use a clear category name.",
+        "representative_articles": [
+          {
+            "article_id": "3463",
+            "title": "Creamy Chicken and Broccoli Stuffed Shells",
+            "summary": "Smokey cheddar white sauce just makes the whole dish. Serves 6-8."
+          },
+          {
+            "article_id": "3068",
+            "title": "Mexican Chipotle and Smoked Pork Stew with Chorizo and Buttercup Squash",
+            "summary": "Serves 4 (or 16) This is probably the only savory dish I make that requires no salt or pepper!"
+          },
+          {
+            "article_id": "3030",
+            "title": "Banana Muffins with Raspberries",
+            "summary": "Are a staple in our household. This recipe is so basic but so delicious and as far as I know comes from a friend of my mother's. It makes me feel like a better parent to have these ready and waiting in the freezer on those hectic school/work mornings"
+          },
+          {
+            "article_id": "23855",
+            "title": "White Chicken Chili",
+            "summary": "Is a quick one-pot meal with all the protein, starch, and vegetables you want. It's thickened with a bit of cream for extra body and flavor. Load it up with avocado, Jack cheese, fresh cilantro, a dollop of sour cream, and a handful of crushed tortil"
+          },
+          {
+            "article_id": "3562",
+            "title": "Wagyu Beef Sugo di Carne with Penne Pasta",
+            "summary": "Is a hearty and delicious dish. The beef is braised and shredded, mixed with the meat sauce and penne pasta, and topped with grated Parmigiano-Reggiano cheese and parsley."
+          },
+          {
+            "article_id": "20414",
+            "title": "Abacá Puts a California Spin On Traditional Filipino Cuisine",
+            "summary": "Chef Francis Ang is creating modern Filipino food in San Francisco's Kimpton Alton Hotel. He hopes to pay homage to traditional recipes while using California ingredients."
+          },
+          {
+            "article_id": "18620",
+            "title": "14 Bread Crumb Substitutes For When You're In A Cooking Emergency",
+            "summary": "Rolled Oats are richer in fiber than traditional bread crumbs, but lacking in flavor. Corn Flakes are a great topper or coating. Pretzels work best when crushed into tiny pieces as a coating."
+          },
+          {
+            "article_id": "45043",
+            "title": "What Is Red Velvet Cake and What Flavor Is It Exactly?",
+            "summary": "Red velvet cake is a popular layered cake known for its soft tender crumb, subtle chocolate notes and tangy buttermilk-vanilla flavor. It gained popularity in the Waldorf Astoria's kitchen in New York City in the 1920s. Today, this dessert gets its v"
+          }
+        ]
+      },
+      {
+        "cluster_id": 5,
+        "label": "sports",
+        "candidate_label": "sports",
+        "common_topic": "Articles discuss sports teams, games, injuries, and player performances.",
+        "rationale": "The cluster includes terms like game, season, NFL, team, injury, coach, week, win, and year, all related to sports contexts.",
+        "confidence": "high",
+        "review_status": "approved",
+        "cluster_size": 3461,
+        "assigned_size": 3342,
+        "uncertain_size": 119,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples; candidate label fits the majority topic.",
+        "representative_articles": [
+          {
+            "article_id": "41004",
+            "title": "Jeremy Maclin, DeSean Jackson Active Sunday: Fantasy Implications",
+            "summary": "DeSean Jackson and Jeremy Maclin are active for Sunday's game between the Philadelphia Eagles and the New York Giants. Jackson injured his hamstring during practice this week. Maclin is dealing with a hip injury suffered during the team's season open"
+          },
+          {
+            "article_id": "9818",
+            "title": "Fantasy Football Waiver Wire Week 16: Adonai Mitchell and Troy Franklin rebound",
+            "summary": "Quarterback C.J. Stroud threw for 260 yards and three touchdowns in Week 15. Quarterback Tyler Shough is quietly stacking usable games, finishing as a top-15 fantasy quarterback in four of the past five weeks. Running back Michael Carter could be loc"
+          },
+          {
+            "article_id": "43374",
+            "title": "Grades: Detroit Lions Defense Falls Apart, Coaches Falter",
+            "summary": "Quarterback Jared Goff had some big moments early in the game, but his misses loomed large in the second-half. Quarterback had 313 passing yards and a passing touchdown, but he had two misses in the fourth-quarter that will be remembered. Running bac"
+          },
+          {
+            "article_id": "41049",
+            "title": "Brandon Marshall Held Out Of Endzone In Fantasy",
+            "summary": "Brandon Marshall led the team with 11 targets, but only connected on 45% of them. The Bears went on to win 23-6 against the St. Louis Rams. Marshall's yardage came on a 34-yard reception."
+          },
+          {
+            "article_id": "34380",
+            "title": "Hornets reach deal to buy out Matt Carroll, as expected",
+            "summary": "Matt Carroll was traded from Charlotte to New Orleans for Hakim Warrick last week. The Hornets did it to save money (Carroll made $500,000 less) and they planned to buy out Carroll from the start. This is not the Matt Carroll that had value from a fe"
+          },
+          {
+            "article_id": "932",
+            "title": "Hyundai's Craig Breen Dies at Age 33 After Crash During Practice for WRC Race",
+            "summary": "Craig Breen dies at age 33 after crash during practice for WRC race in Croatia. Hyundai's co-driver James Fulton did not suffer any injuries in the crash. Breen was the 2011 WRC Academy champion and 2012 WRC Super 2000 world rally champion."
+          },
+          {
+            "article_id": "9509",
+            "title": "George Lombard Jr. continues to rise and gives Yankees fans reason to hope",
+            "summary": "George Lombard Jr. landed at No. 24 on Baseball Prospectus' midseason Top 50. Lombard opened eyes in spring training with flashes of legit pop and mature defense, all before his 20th birthday. He posted a.329/.495/.488 line at High-A and walked more "
+          },
+          {
+            "article_id": "34813",
+            "title": "New Red Bulls boss not excited about loaning out stars",
+            "summary": "Thierry Henry, Rafa Marquez and Tim Cahill have all turned up on the loan watch list. New Red Bulls sporting director Andy Roxburgh says he's not particularly enthused about the loan list. The problem is that big stars tend to get what they want."
+          }
+        ]
+      },
+      {
+        "cluster_id": 6,
+        "label": "Travel Guides",
+        "candidate_label": "Travel Guides",
+        "common_topic": "Articles about travel tips, guides, and recommendations for exploring destinations.",
+        "rationale": "The cluster includes articles about travel experiences, attractions, hotels, and how to plan trips, all centered around providing useful information and guidance for travelers.",
+        "confidence": "high",
+        "review_status": "approved",
+        "cluster_size": 3355,
+        "assigned_size": 2970,
+        "uncertain_size": 385,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples; candidate label fits the majority topic.",
+        "representative_articles": [
+          {
+            "article_id": "35117",
+            "title": "My Favorite Cheesy Tourist Activities and Why I Love Them",
+            "summary": "Include cruises, pub crawls and the Louvre. Sometimes travel's just about having a good time in a different place with new people. Pub crawls aren't the place to find local watering holes, nor are the places to meet locals."
+          },
+          {
+            "article_id": "40241",
+            "title": "8 ways to find more adventure when you travel",
+            "summary": "Sites such as Couchsurfing and Airbnb can help travellers swap cultures. Volunteering can see you living with local families far from the tourist trail. Find an alternative way to visit \"must-sees\" such as the Salkantay trek to Machu Picchu."
+          },
+          {
+            "article_id": "30972",
+            "title": "CÃ ́te d'Azur Travel Tips & Advice",
+            "summary": "Plan your next trip with expert travel advice, insider guides and local recommendations curated by Lonely Planet contributors worldwide."
+          },
+          {
+            "article_id": "35040",
+            "title": "How to Travel Anywhere in the World for $1,000",
+            "summary": "? How great would it be to take a one- or two-week trip anywhere for that? Decades upon decades of marketing by expensive hotels, cruises, and resorts has left us with the cultural notion that travel is expensive."
+          },
+          {
+            "article_id": "18279",
+            "title": "Nick Westwood",
+            "summary": "95% of the trips i organise are for families, 95% for families. Villas offer great value compared to staying in a five-star hotel in europe."
+          },
+          {
+            "article_id": "43773",
+            "title": "Road Trip Yucatan Peninsula - Oaxaca",
+            "summary": "Highlights include the white water rapids of the Rio de Oro, with breathtaking views from all angles."
+          },
+          {
+            "article_id": "40691",
+            "title": "Nakhon Phanom",
+            "summary": "Is home to the third Thai-Lao Friendship Bridge, which opened in November 2011. The town's best-known festival, the illuminated boat procession, is held on the river every year at the end of the rainy season."
+          },
+          {
+            "article_id": "11761",
+            "title": "My travel must-haves for a comfortable trip",
+            "summary": "The world's first trackable suitcase, CaseSafe, debuted recently from Melbourne, Australia-based luggage brand July. The tracking works with both Apple and Google devices."
+          }
+        ]
+      },
+      {
+        "cluster_id": 7,
+        "label": "cars",
+        "candidate_label": "cars",
+        "common_topic": "Reviews and comparisons of automotive vehicles",
+        "rationale": "The cluster includes articles about car reviews, models, performance metrics, and vehicle features across different brands and types.",
+        "confidence": "high",
+        "review_status": "approved",
+        "cluster_size": 3295,
+        "assigned_size": 3289,
+        "uncertain_size": 6,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples; candidate label fits the majority topic.",
+        "representative_articles": [
+          {
+            "article_id": "30071",
+            "title": "Triumph TR6, Datsun 240Z, 911 GT2 RS: The Biggest Suckers On Bring A Trailer This Week",
+            "summary": "2004 Chrysler 300M was last year for the 300M, before it was replaced by the 300C. 1972 Triumph TR6 is on my personal driving bucket list. 1972 BMW 2002tii 5-Speed is a gorgeous car. For $81,000, it's a car I'd love to drive every day."
+          },
+          {
+            "article_id": "47655",
+            "title": "Mercedes-AMG E63 S review: BMW M5 rival tested Reviews 2026",
+            "summary": "The E63 uses the 4.0-litre twin turbo V8 that we're all familiar with from the C63, GT and a heap of others. It develops 563bhp and 553lb ft of torque and can hit 62mph in 3.5 seconds. There's also an S model that has 604bhp (yep, that's more than th"
+          },
+          {
+            "article_id": "47675",
+            "title": "Mercedes SLC 180 review: £32k roadster tested Reviews 2026",
+            "summary": "Mercedes-Benz SLC 180 is available only in fancy AMG Line trim. A 1.6-litre turbo four drives the rear wheels, sending 154bhp and 184lb ft their way. Suddenly the SLC is in the same ballpark as the Mazda MX-5 and Fiat 124 Spider. The interior is cram"
+          },
+          {
+            "article_id": "15290",
+            "title": "2022 Aston Martin Vantage Review, Pricing, and Specs",
+            "summary": "For 2022, Aston introduces a track-ready F1 Edition with a prominent rear wing and other aerodynamic add-ons. The Vantage's handling is lively but predictable, which makes it hilariously good fun on a race track. The engine is powered by a 4.0-liter "
+          },
+          {
+            "article_id": "30001",
+            "title": "The Volkswagen Beetle GSR Is A Surprising Head Turner",
+            "summary": "It's quick but not as fast as it looks. The interior is slightly too aggro given that they're working with the base Beetle proportions."
+          },
+          {
+            "article_id": "43096",
+            "title": "Vehicle Platform Gear",
+            "summary": "The side springs are secured to the axle in the ordinary manner by clips, and the ends of their main leaves are formed with eyes which rest within longitudinally slotted tubes. Rods passed through the tubes and eyes afford an additional support for t"
+          },
+          {
+            "article_id": "15929",
+            "title": "Booth Models Could Be Going Away As Companies Fear Backlash",
+            "summary": "FCA reportedly canceled contracts with several female models. Toyota and Nissan are among the companies that won't use scantily clad women to showcase their latest products. The Geneva Motor Show will be even more conservative than in the past."
+          },
+          {
+            "article_id": "16168",
+            "title": "VW ID.3 Was Europe's Best-Selling EV In October, Renault Zoe And Hyundai Kona Followed",
+            "summary": "Volkswagen ID.3 was Europe's best-selling battery-electric model in October. Renault Zoe and Hyundai Kona were Europe's top-selling models in October, followed by the VW Golf. Volkswagen ID.-3 accounted for 10,475 units in Europe, with the Renault Zo"
+          }
+        ]
+      },
+      {
+        "cluster_id": 8,
+        "label": "Education",
+        "candidate_label": "Education",
+        "common_topic": "Discussion around student learning, teacher roles, school improvement, and educational reforms.",
+        "rationale": "The cluster focuses on students, education systems, teaching methods, curriculum development, and policy discussions related to schools and learning.",
+        "confidence": "high",
+        "review_status": "approved",
+        "cluster_size": 3193,
+        "assigned_size": 3125,
+        "uncertain_size": 68,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples; candidate label fits the majority topic.",
+        "representative_articles": [
+          {
+            "article_id": "21872",
+            "title": "A Teacher's Quest to Teach 'College Success'",
+            "summary": "A teacher in Ohio has designed a course to tackle that gap in college-ready students. She says it's gaining national notice, but it's not rocket science. The former home economics teacher and softball coach expanded her role into college counseling."
+          },
+          {
+            "article_id": "20693",
+            "title": "Student Voice in the Edtech Conversation: More Measured Than You'd Think",
+            "summary": "Students voiced similar concerns about fairly basic needs. Less paper, fewer textbooks, and more organization."
+          },
+          {
+            "article_id": "22640",
+            "title": "Teachers a Key Source of Common-Core Curricula, Study Finds",
+            "summary": "Study: Overwhelmingly, districts are creating curricula locally. Four in 10 district leaders reported using materials developed by their states for curricular help. Fewer than 15 percent said they were drawing on curricular resources from other state"
+          },
+          {
+            "article_id": "21735",
+            "title": "Learning Supports: The Missing Component in School Improvement (Opinion)",
+            "summary": "Howard Adelman and Linda Taylor: School reform has focused on improving curriculum and instruction. They say it's important to address factors interfering with students benefiting from changes. They argue that students need a unified and comprehensiv"
+          },
+          {
+            "article_id": "20800",
+            "title": "Student Portfolio Startup, FreshGrade Gets an A—Along With $11.6 Million in Funding",
+            "summary": "FreshGrade allows teachers to assign, assess and share students' work via digital portfolios. More than a million students, parents and students across 70 countries currently use FreshGrade's tool."
+          },
+          {
+            "article_id": "21898",
+            "title": "D.C. Public Schools Chancellor Kaya Henderson to Step Down",
+            "summary": "D.C. public schools Chancellor Kaya Henderson will step down from her post in the fall. Henderson was appointed as interim and then permanent chancellor after Michelle Rhee resigned in 2010. Henderson carried on many of the efforts her predecessor la"
+          },
+          {
+            "article_id": "22387",
+            "title": "Charter Network Taps Alumni to Grow Teacher Pipeline",
+            "summary": "Charter-management group is taking novel approach to building pipeline of qualified teachers. The Noble Network of Charter Schools is recruiting alumni to start on the path to the classroom. Alumni will spend a year as a student-teacher while taking "
+          },
+          {
+            "article_id": "21668",
+            "title": "A Stellar Rebuttal to My Concerns About \"Agitprop\" (Opinion)",
+            "summary": "Challenges my presumption that these efforts may well do more harm than good. Bruno Behrend writes: \"People don't engage in the expensive and difficult task of producing informative documentaries\""
+          }
+        ]
+      },
+      {
+        "cluster_id": 9,
+        "label": "U.S. Politics",
+        "candidate_label": "Political Issues",
+        "common_topic": "Discussion around U.S. politics, Trump administration, GOP policies, and Democratic opposition",
+        "rationale": "The cluster includes articles about political tensions, Trump's actions, GOP vs. Democrats, and legislative challenges.",
+        "confidence": "high",
+        "review_status": "edited",
+        "cluster_size": 3069,
+        "assigned_size": 2826,
+        "uncertain_size": 243,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples. Most samples concern U.S. political actors, policy, and government debates.",
+        "representative_articles": [
+          {
+            "article_id": "14935",
+            "title": "House Republicans",
+            "summary": "Trump signed a continuing resolution that keeps the government funded through late September. House Speaker Mike Johnson is facing major unrest among his colleagues after Musk and Trump tanked a bipartisan deal to avoid a government shutdown."
+          },
+          {
+            "article_id": "45760",
+            "title": "The Best Way to Fight Back Against Trump",
+            "summary": "Julian Zelizer: Resistance to Trump must balance monitoring of his reckless acts with challenging GOP policies. Zelizer says it's too easy to simply maintain a Trump Watch, but it's important to fight the policies of the administration. He says Democ"
+          },
+          {
+            "article_id": "48252",
+            "title": "Trump's infrastructure plan looked like an easy bipartisan win. Not anymore.",
+            "summary": "Connecticut Rep. Jim Himes is the chair of the \"pro-growth\" New Democrat Coalition on the party's right flank. Himes says it's becoming increasingly difficult to imagine either he or moderate \"New Dems\" could back the infrastructure package. \"You can"
+          },
+          {
+            "article_id": "7817",
+            "title": "Democrats Entangle DeLay in Verbal War",
+            "summary": "Democrats and Republicans have picked fights during Democratic presidential primary season. Dean campaign decries the \"DeLay-Ashcroft wing\" of the GOP. DeLay spokesman: \"We feel an obligation to set the record straight\" Dean campaign aide: \"Every tim"
+          },
+          {
+            "article_id": "11996",
+            "title": "CBS defends Bush report despite flak",
+            "summary": "Dan Rather says the thrust of the report is right. House Speaker Dennis Hastert (R-Ill.) says the net's credibility is on the line."
+          },
+          {
+            "article_id": "7652",
+            "title": "The New Challenge to Obamacare",
+            "summary": "20 state attorneys general challenge Affordable Care Act. Ilya Volokh Conspiracy: The penalty for failing to have health insurance is now set to zero. Volokhar: If the insurance requirement is invalidated, does that bring down the rest of the law? He"
+          },
+          {
+            "article_id": "7263",
+            "title": "You Doubt an Iraqi Democracy? Look Again",
+            "summary": "Eric Davis: The Iraqi nationalist movement took shape before World War I. Davis: Now, all we need is someone to convince the retreating administration."
+          },
+          {
+            "article_id": "32997",
+            "title": "No Surrender",
+            "summary": "MoveOn.org wants to block funding for our troops and their mission in Iraq. John McCain writes to Senators Biden, Clinton, Dodd and Obama urging them to reject the group's demands."
+          }
+        ]
+      },
+      {
+        "cluster_id": 10,
+        "label": "Crime and Legal News",
+        "candidate_label": "legal cases",
+        "common_topic": "Arrests, charges, court rulings, judicial processes",
+        "rationale": "The cluster includes articles about arrests, legal proceedings, court decisions, and law enforcement actions.",
+        "confidence": "high",
+        "review_status": "edited",
+        "cluster_size": 2932,
+        "assigned_size": 2199,
+        "uncertain_size": 733,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples. Samples mix crime reports, arrests, court cases, and legal disputes.",
+        "representative_articles": [
+          {
+            "article_id": "7737",
+            "title": "Likely Sarcastic Facebook Post Can't Justify Arrest of Author for Threats",
+            "summary": "James Ross, 20, was arrested for posting a meme on Facebook about guns. He was charged with misdemeanor disturbing the peace. The Eighth Circuit ruled that the arrest violated the Fourth Amendment. The police were not entitled to qualified immunity."
+          },
+          {
+            "article_id": "16563",
+            "title": "Harvey Workers Thwart Child Abduction Attempt",
+            "summary": "A 16-year-old boy was walking to school when a car pulled up alongside him. The boy, Robert House III, yelled \"no!\" and took off running. Public Works Department employees approached the man, who asked about scoring drugs. Sean Drysdale, 43, was rece"
+          },
+          {
+            "article_id": "16447",
+            "title": "Arrest Made In Fatal Road Rage Case On I-81",
+            "summary": "Timothy Davison was gunned down last January by a driver while behind the wheel on I-81. A tipster blew the then-15-month-old case wide open. John Strawser Jr. was already facing charges for murdering his 38-year-old ex-girlfriend."
+          },
+          {
+            "article_id": "27540",
+            "title": "Trump ally Roger Stone set to appear in court over Instagram 'threat' - follow live updates",
+            "summary": "President's ally banned from speaking about case after Instagram post of judge. Jussie Smollett charged in Chicago for filing false police report. House Democrats to file resolution against Mr Trump's decision to declare national emergency."
+          },
+          {
+            "article_id": "11809",
+            "title": "Pathe breached contract with Assonitis, judge rules",
+            "summary": "Ovidio Assonitis obtained default judgment of $2.9 million for breach of his employment contract. Pathe Communications Corp. is functionally bankrupt. Assoniti produced a number of films including \"Wings,\" \"Lambada,\" \"American Ninja 4,\" \"No Place to "
+          },
+          {
+            "article_id": "46523",
+            "title": "Huawei vs. Trump: all the news about the Chinese phone maker's messy relationship with the US",
+            "summary": "Huawei CFO Meng Wanzhou will enter a plea in a Brooklyn federal courtroom today. The US has sought the extradition of Huawei's CFO, the daughter of founder and CEO Ren Zhengfei, on fraud charges. Huawei is currently unable to mass-produce much of its"
+          },
+          {
+            "article_id": "31941",
+            "title": "Relationship abuse: Types and more",
+            "summary": "Abusive relationships erode the sense of self and well-being of the person experiencing the abuse. This can make it more difficult to leave if the couple has children or is financially intertwined. Abuse in a relationship is a pattern of behaviors th"
+          },
+          {
+            "article_id": "17984",
+            "title": "French actor Gerard Depardieu to face trial for rape, his lawyer says",
+            "summary": "Actor Gerard Depardieu to face trial on charges of raping Charlotte Arnould in 2018, his lawyer says. Arnould first accused Depardie of rape in 2018. Depardiel, 77, has denied wrongdoing in the case, and his legal team last year appealed prosecutors'"
+          }
+        ]
+      },
+      {
+        "cluster_id": 11,
+        "label": "Video Games",
+        "candidate_label": "Video Games",
+        "common_topic": "A wide range of video games, including new releases, series, and PC/Steam platforms.",
+        "rationale": "The cluster includes articles about game launches, new series, platform availability, and gaming events.",
+        "confidence": "high",
+        "review_status": "approved",
+        "cluster_size": 2766,
+        "assigned_size": 2569,
+        "uncertain_size": 197,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples; candidate label fits the majority topic.",
+        "representative_articles": [
+          {
+            "article_id": "38099",
+            "title": "PlayStation Plus subscribers get a bunch of bangers and a random Indiana Jones game in January",
+            "summary": "Starting on Jan. 21, the PlayStation Plus Game Catalog will add a smorgasbord of new games. God of War Ragnarök, Like a Dragon Gaiden: The Man Who Erased His Name, Sayonara Wild Hearts, ANNO: Mutationem and Citizen Sleeper are among the new offerings"
+          },
+          {
+            "article_id": "37972",
+            "title": "Diablo 4 Season of Witchcraft, Final Fantasy 7 Rebirth on PC, and other new games out this week",
+            "summary": "There are too many games released each week to keep up with what's worth adding to your backlog. This week, Final Fantasy 7 Rebirth comes to PC on Jan. 23. There's also a new Metroidvania called Mark of the Deep that looks addictive and artsy."
+          },
+          {
+            "article_id": "26528",
+            "title": "gamescom Opening Night Live 2025: Everything Announced",
+            "summary": "Black Myth: Zhong Kui is the next project from Game Science. Resident Evil Requiem gets a look at Grace Ashcroft's back story. Ghost of Yotei will be getting its own Legends multiplayer mode in 2026. John Carpenter's Toxic Commando is launching in ea"
+          },
+          {
+            "article_id": "24881",
+            "title": "Final Fantasy 7 Remake reportedly coming to PS5 and PC with new story content",
+            "summary": "Leaker Navtra recently suggested that the remake is headed to PC and PS5. The game's co-director, Motomu Toriyama, says new information on the remake will be announced at a concert coming this Saturday, February 13. April's date for the PS4 version o"
+          },
+          {
+            "article_id": "26632",
+            "title": "Konami's Hosting a Metal Gear Solid Delta: Snake Eater and Silent Hill f Livestream Later This Week — Here's What To Expect",
+            "summary": "Konami Press Start Live will stream Metal Gear Solid Delta: Snake Eater and Silent Hill f. The live event will feature game updates and appearances from Konami developers and producers. It's an opportunity to hear directly from the \"creative minds be"
+          },
+          {
+            "article_id": "36854",
+            "title": "Tired of words? Double Fine's next game is a 'story told without words' that stars a walking lighthouse and its pet bird",
+            "summary": "Keeper is a 'story told without words' that stars a walking lighthouse and its pet bird. The game is set in a world consumed by a dark substance that can only be cleared away by the lighthouse's bright gaze. The scale of the game is more akin to Psyc"
+          },
+          {
+            "article_id": "38180",
+            "title": "Lenovo's Legion Go S is the latest Windows handheld casualty",
+            "summary": "Lenovo's $729.99 Lenovo Legion Go S is the latest Windows handheld casualty. The Go S's 8-inch display makes all the difference in making game UI elements easier to read and graphical details easier to appreciate. It's one of a few gaming handheld PC"
+          },
+          {
+            "article_id": "29818",
+            "title": "No One's Saying An App In The Airplane Will Give You A Good Chance",
+            "summary": "HammerheadFistpunch: Chances of being on the same plane as someone else who is using this app let alone would be interested in meeting you is about as likely as you both dying in a fiery wreck at the hands of godzilla."
+          }
+        ]
+      },
+      {
+        "cluster_id": 12,
+        "label": "Islam",
+        "candidate_label": "Islam",
+        "common_topic": "Religious practices and beliefs in Islam",
+        "rationale": "The cluster contains articles about Islamic theology, rituals, religious identity, and scholarly discussions related to Islam.",
+        "confidence": "high",
+        "review_status": "approved",
+        "cluster_size": 2715,
+        "assigned_size": 2693,
+        "uncertain_size": 22,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples; candidate label fits the majority topic.",
+        "representative_articles": [
+          {
+            "article_id": "8648",
+            "title": "How to Understand the Development of Islam in the Modern World?",
+            "summary": "Answered by Shaykh Irshaad Sedick. SeekersGuidance Answers service is intended to answer specific questions in Islam."
+          },
+          {
+            "article_id": "29021",
+            "title": "Belonging to the Islamic Ummah",
+            "summary": "The essence of the Muslim personality is the affirmation of the shahada, the meaning of tawhid, says the Quran. To believe, along with the recollection of the presence of the Creator, is a way of understanding one's life within Creation and among peo"
+          },
+          {
+            "article_id": "5700",
+            "title": "The Myth of the Naturally Good Muslim",
+            "summary": "Is a myth of effortless implementation of Islam by effortless, perfect Muslims. Shaitaan wants you to believe that there are naturally religious people, and then there's everybody else."
+          },
+          {
+            "article_id": "12952",
+            "title": "How does Islam make better human beings?",
+            "summary": "Islam is a wisdom tradition that provides the seeker with the knowledge of how to manage life's challenges. It establishes a brotherhood based upon ethical behaviour and spiritual bonds. Shi'i Islam in particular teaches about the importance of culti"
+          },
+          {
+            "article_id": "165",
+            "title": "Is Hajj Invalidated If I Fainted at Mount Arafah?",
+            "summary": "Fatwa: As he fainted while standing on Mount Arafah, then his standing is sufficient and his Hajj is valid. Sheikh Muhammad Nur Abdullah: If pilgrim catches some time from the day and night, then the standing on AraFah has been fulfilled and his hajj"
+          },
+          {
+            "article_id": "49898",
+            "title": "Umm Mahjan (ra): The Woman Who Cleaned the Masjid | The Firsts",
+            "summary": "Umm Mahjan (ra): The Woman Who Cleaned the Masjid | The Firsts. Learn what he said at her gravesite."
+          },
+          {
+            "article_id": "13002",
+            "title": "If I play a game where the character's face is shown with detail will that make playing the game Haram?",
+            "summary": "Sayyed Muhammad Husaini Ragheb has a BA in Law from Guilan University, Iran and has also undertaken Hawzah studies in Qom. Abbas Di Palma holds a BA and an MA degree in Islamic Studies, and certifications from the Language Institute of Damascus Unive"
+          },
+          {
+            "article_id": "12967",
+            "title": "I am a Shia convert in my family and they are celebrating a wedding on 28th Safar, the death anniversary of RasoolAllah (S). What should I do in this situation?",
+            "summary": "You have the choice to go to the wedding or to not go to a wedding on 28th Safar. It is not required to observe days of mourning for days of wafat or shahadat (death/martyrdom) The Prophet (S) was compassionate and merciful and would be unlikely to c"
+          }
+        ]
+      },
+      {
+        "cluster_id": 13,
+        "label": "Space and Astronomy",
+        "candidate_label": "Space exploration",
+        "common_topic": "Discovery and analysis of celestial objects, space missions, and astronomical phenomena",
+        "rationale": "The cluster focuses on discoveries related to solar systems, planets, nebulae, telescopes, and spacecraft, all centered around space exploration.",
+        "confidence": "high",
+        "review_status": "edited",
+        "cluster_size": 2620,
+        "assigned_size": 2165,
+        "uncertain_size": 455,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Reviewed eight representative samples. Most samples concern astronomy and space discoveries; exploration was too narrow.",
+        "representative_articles": [
+          {
+            "article_id": "30741",
+            "title": "Researchers just found more than 1,000 new solar system objects hiding in plain sight",
+            "summary": "More than 1,000 never-before-seen space rocks have been discovered in the solar system. They were identified by artificial intelligence that was trained by thousands of citizen scientists to spot faint streaks of light left behind by the tiny space r"
+          },
+          {
+            "article_id": "42630",
+            "title": "Found: Earth's Cousin?",
+            "summary": "Last week that they have discovered the smallest extrasolar planet ever detected. Just seven-and-a-half times the mass of Earth, the newly identified planet is in orbit around a star 15 light-years away."
+          },
+          {
+            "article_id": "30752",
+            "title": "Ethereal structure in the sky rivals 'Pillars of Creation' — Space photo of the week",
+            "summary": "Image of emission nebula NGC 6820 and star cluster NGC6823 is 6,000 light-years away in the constellation Vulpecula. The image was published by the Gemini Observatory to mark its 25th anniversary. It was taken using the Gemini North telescope on the "
+          },
+          {
+            "article_id": "44027",
+            "title": "Vote Now! Best Space Stories of the Week – June 21, 2014",
+            "summary": "Ancient Dwarf 'Starburst Galaxies' Shed Light on Early Universe. A modest mountaintop blast in Chile kicked off construction of the largest optical/infrared telescope ever built on Earth. New observations by NASA's Spitzer Space Telescope suggest a s"
+          },
+          {
+            "article_id": "30184",
+            "title": "Drones Past and Present on Display: In Photos",
+            "summary": "NASA may one day use unmanned flying vehicles to augment ground traversing rovers in the exploration of extraterrestrial bodies. Engineers are developing designs for autonomous flying cars that could safely carry commuters. Artists are increasingly f"
+          },
+          {
+            "article_id": "44637",
+            "title": "Black Moon darkens August skies — here's how to hunt sparking wonders in the Milky Way this weekend",
+            "summary": "The Double Cluster, Wild Duck open Cluster, and Coathanger asterism are on display in August. Aug. 23 will give rise to a rare 'Black Moon', which is the name given to the third full moon in a season containing four new moons, as opposed to the usual"
+          },
+          {
+            "article_id": "42897",
+            "title": "Recent Chemical Progress",
+            "summary": "Has been made in the past year. Chemical research has been greatly extended by Bruhl. The artificial production of the diamond is also said to have been effected. A new ele- ' ment, scandium, has been separated."
+          },
+          {
+            "article_id": "38435",
+            "title": "Blue-throated macaws are making a slow, but hopeful, comeback",
+            "summary": "A new report from The Rainforest Trust and Asociación Armonía shows that conservation efforts to protect the endangered species may be working. The macaw is one of the rarest birds in the world (it's found only in Bolivia's Beni Davanna) Despite thes"
+          }
+        ]
+      },
+      {
+        "cluster_id": 14,
+        "label": null,
+        "candidate_label": "BBC Content Index",
+        "common_topic": "News articles about BBC.com content indexes and related sports events.",
+        "rationale": "The cluster includes multiple entries with 'bbc.com' and topics like Rugby League, FA Cup, Europa League, and other sports events covered in the content index.",
+        "confidence": "high",
+        "review_status": "rejected",
+        "cluster_size": 1209,
+        "assigned_size": 1201,
+        "uncertain_size": 8,
+        "automatic_review_flags": "",
+        "reviewer_notes": "Rejected per requested rule: this cluster is predominantly BBC.com Content Index aggregator pages; withhold its label.",
+        "representative_articles": [
+          {
+            "article_id": "14214",
+            "title": "BBC.com Content Index for November 2, 2025",
+            "summary": "Listen to BBC Radio Cumbria commentary of Cumbrian v Nigeria in a Rugby League friendly match. Follow updates and reports from Sunday's four SWPL matches. Callum McGregor and Callum Osmand score in extra time to take holders Celtic into the League Cu"
+          },
+          {
+            "article_id": "14036",
+            "title": "BBC.com Content Index for April 26, 2025",
+            "summary": "Pep Guardiola says Manchester City fans face a 'difficult' situation as they prepare to play in another FA Cup semi-final at Wembley. Ulster full-back Jacob Stockdale says Ulster's 22-19 defeat by the Sharks in the United Rugby Championship \"feels li"
+          },
+          {
+            "article_id": "14415",
+            "title": "BBC.com Content Index for May 31, 2026",
+            "summary": "Liverpool will open formal talks with Andoni Iraola this week over becoming their new head coach. Bethan Ellis's innings of 71 proves key for Glamorgan Women as they beat Sussex Sharks by eight wickets with only two balls to spare in Hove. Exeter Chi"
+          },
+          {
+            "article_id": "14121",
+            "title": "BBC.com Content Index for July 24, 2025",
+            "summary": "Dundee United beat UNA Strassen in the Europa League. Ben Stokes' first five-wicket haul in eight years gives England much the better of the second day of the fourth Test against India. Essex v Somerset is abandoned due to rain. Wakefield Trinity v L"
+          },
+          {
+            "article_id": "10733",
+            "title": "Reminder: Get your applications in for our Berlin Meetup + Pitch Off!",
+            "summary": "Applications to pitch at Berlin Meetup + Pitch-Off close on June 23. Panel of judges will listen to rapid-fire pitches and conduct Q&As with each startup. First place at Pitch-off wins a table in Startup Alley at TechCrunch Disrupt London this Decemb"
+          },
+          {
+            "article_id": "27865",
+            "title": "Leading article: The All Blacks and the curse of home-crowd",
+            "summary": "The final score in yesterday's Rugby World Cup final said that the match was painfully close. For some sports teams, England and Britain often among them, expectation of home fans can be a more negative than positive force. For England – and yesterda"
+          },
+          {
+            "article_id": "14176",
+            "title": "BBC.com Content Index for September 22, 2025",
+            "summary": "Two men held on suspicion of several offences after the late-night collision. Philadelphia Eagles produce a big comeback to stun Los Angeles Rams. Cleveland Browns upset the Green Bay Packers as Cleveland Browns beat Green Bay Packers. Brussels Airpo"
+          },
+          {
+            "article_id": "14080",
+            "title": "BBC.com Content Index for June 12, 2025",
+            "summary": "Edgar Lungu's family says he left instructions that President Hichilema should not come near his body. Controversial changes to the statutes of Formula 1's governing body the FIA are passed by members despite a warning the organisation is in a \"dark "
+          }
+        ]
+      }
+    ]
+  },
+  "archived_previous_csv": "c:\\Users\\M.A Technologies\\Desktop\\LimeoX\\08-Clustering\\Cluster_Data\\archive\\cluster_data_20261201_135421.csv",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "umap": "0.6.0"
+  },
+  "runtime_seconds": 361.3,
+  "files": {
+    "cluster_data.csv": {
+      "path": "c:\\Users\\M.A Technologies\\Desktop\\LimeoX\\08-Clustering\\Cluster_Data\\cluster_data.csv",
+      "bytes": 27556550,
+      "sha256": "c9e9309dcb17d76307982baa99b392a6110c34b4bca38f26a82c5779403bea78"
+    },
+    "centroids_reference_space.npy": {
+      "path": "c:\\Users\\M.A Technologies\\Desktop\\LimeoX\\08-Clustering\\Cluster_Data\\artifacts\\cl_20261202_165153\\centroids_reference_space.npy",
+      "bytes": 7808,
+      "sha256": "35856d5c37770e95f30bf82583e416e38811807e11be50a1164fb922cc3b293d"
+    },
+    "cluster_id.npy": {
+      "path": "c:\\Users\\M.A Technologies\\Desktop\\LimeoX\\08-Clustering\\Cluster_Data\\artifacts\\cl_20261202_165153\\cluster_id.npy",
+      "bytes": 399680,
+      "sha256": "0e70211d137b5bc1f9ef3d1c11d817fbe892beb47ddab7e9f151b1d1396ef3b7"
+    },
+    "experiments.csv": {
+      "path": "c:\\Users\\M.A Technologies\\Desktop\\LimeoX\\08-Clustering\\Cluster_Data\\artifacts\\cl_20261202_165153\\experiments.csv",
+      "bytes": 3567,
+      "sha256": "cad855aa7ff305855e9ebc9d437e5b2e65596ce9c4e005aa4e071fdbf6a6cf96"
+    },
+    "umap_embedding.npy": {
+      "path": "c:\\Users\\M.A Technologies\\Desktop\\LimeoX\\08-Clustering\\Cluster_Data\\artifacts\\cl_20261202_165153\\umap_embedding.npy",
+      "bytes": 1997888,
+      "sha256": "acdd5b9f5c1b928379e749e9c73f01d01944e8184aba3336efcfca27a5f0f2ea"
+    }
+  },
+  "limitations": [
+    "source_category sirf reference hai (noisy labels), clustering ka ground truth nahi.",
+    "UMAP random_state fixed hai lekin dusre hardware par thori farq aa sakta hai.",
+    "Clusters semantic similarity dikhate hain, zaroori nahi har cluster ek saaf 'category' ho."
+  ]
+}

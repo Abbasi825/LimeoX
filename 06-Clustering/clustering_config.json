@@ -1,0 +1,96 @@
+{
+  "config_type": "clustering_reference",
+  "runtime_config": false,
+  "primary_notebook": "Clustering.ipynb",
+  "input": {
+    "feature_csv": "05-Feature-Engineering/processed_data.csv",
+    "feature_run": "fe_20261201_042519",
+    "rows": 49944,
+    "reference_space": "128-dimensional PCA embeddings, L2-normalized"
+  },
+  "methods": {
+    "kmeans": {
+      "algorithm": "KMeans",
+      "initialization": "k-means++",
+      "n_init": 3,
+      "random_state": 42,
+      "k_values": [
+        10,
+        12,
+        15,
+        18,
+        20,
+        25
+      ]
+    },
+    "hdbscan": {
+      "algorithm": "HDBSCAN",
+      "selection_method": "eom",
+      "parameter_pairs": [
+        [
+          50,
+          10
+        ],
+        [
+          100,
+          10
+        ],
+        [
+          100,
+          30
+        ],
+        [
+          200,
+          30
+        ]
+      ]
+    },
+    "umap": {
+      "dimensions": 10,
+      "n_neighbors": 30,
+      "min_dist": 0.0
+    }
+  },
+  "selection": {
+    "allowed_k_range": [
+      10,
+      15
+    ],
+    "minimum_cluster_fraction": 0.005,
+    "maximum_cluster_fraction": 0.25,
+    "ranking": "Silhouette descending rank plus Davies-Bouldin ascending rank"
+  },
+  "selected_result": {
+    "method": "kmeans_pca",
+    "k": 15,
+    "run_id": "cl_20261202_165153",
+    "stability_ari": 0.8296,
+    "uncertain_fraction": 0.1,
+    "uncertain_count": 4995,
+    "assigned_count": 44949
+  },
+  "uncertain_policy": {
+    "definition": "Difference between cosine similarity to own centroid and cosine similarity to nearest other centroid",
+    "bottom_fraction_marked_uncertain": 0.1,
+    "margin_threshold": 0.02537,
+    "cluster_id": -1,
+    "nearest_cluster_is_preserved": true
+  },
+  "hdbscan_second_opinion": {
+    "configuration": "min_cluster_size=200, min_samples=30",
+    "clusters": 28,
+    "noise_fraction": 0.2091,
+    "nmi_with_selected_kmeans": 0.713
+  },
+  "optional_full_embedding_comparison": {
+    "embedding_dimensions": 384,
+    "tested_k": [
+      15,
+      18,
+      20,
+      25
+    ],
+    "recommended_candidate": "kmeans_full_embeddings_k15",
+    "important": "Experimental only; it did not replace the original PCA-based clustering output"
+  }
+}

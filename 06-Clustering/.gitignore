@@ -1,0 +1,8 @@
+# Full clustering outputs
+Cluster_Data/
+
+# Binary artifacts and caches
+*.npy
+*.csv.tmp
+.ipynb_checkpoints/
+*.log

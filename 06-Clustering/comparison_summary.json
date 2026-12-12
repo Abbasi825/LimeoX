@@ -1,0 +1,99 @@
+{
+  "created_at_utc": "2026-12-03T04:20:14.103563+00:00",
+  "base_cluster_run": "cl_20261202_165153",
+  "feature_run": "fe_20261201_042519",
+  "embedding_file": "C:\\Users\\M.A Technologies\\Desktop\\LimeoX\\08-Clustering\\features\\fe_20261201_042519\\embeddings_full.npy",
+  "embedding_dimensions": 384,
+  "tested_k": [
+    15,
+    18,
+    20,
+    25
+  ],
+  "uncertain_fraction": 0.1,
+  "metrics_space": "L2-normalized full embeddings; cosine silhouette and Davies-Bouldin on assigned articles",
+  "candidate_selection": "For comparison only: combined ranks of silhouette (higher is better) and Davies-Bouldin (lower is better), subject to 0.5%-25% cluster-size limits.",
+  "recommended_candidate_by_internal_rank": "kmeans_full_embeddings_k15",
+  "outputs": {
+    "metrics_csv": "C:\\Users\\M.A Technologies\\Desktop\\LimeoX\\08-Clustering\\Cluster_Data\\full_embedding_comparisons\\20261203_042012\\comparison_metrics.csv",
+    "candidate_assignments_csv": "C:\\Users\\M.A Technologies\\Desktop\\LimeoX\\08-Clustering\\Cluster_Data\\full_embedding_comparisons\\20261203_042012\\candidate_assignments.csv"
+  },
+  "important": "Experimental candidates only. Original cluster_data.csv and summary.json were not modified; inspect representative articles before adopting any candidate.",
+  "metrics": [
+    {
+      "method": "current_kmeans_pca",
+      "n_clusters": 15,
+      "assigned_articles": 44949,
+      "uncertain_fraction": 0.1,
+      "silhouette_cosine": 0.09192721545696259,
+      "davies_bouldin": 3.9540772609358115,
+      "min_cluster_size": 1201,
+      "max_cluster_size": 4674,
+      "min_cluster_fraction": 0.026719170615586554,
+      "max_cluster_fraction": 0.10398451578455584,
+      "cluster_size_cv": 0.2569145948029778,
+      "ari_vs_current_all_articles": 1.0,
+      "combined_rank": NaN
+    },
+    {
+      "method": "kmeans_full_embeddings_k15",
+      "n_clusters": 15,
+      "assigned_articles": 44949,
+      "uncertain_fraction": 0.1,
+      "silhouette_cosine": 0.09101902693510056,
+      "davies_bouldin": 3.9369435515355025,
+      "min_cluster_size": 1268,
+      "max_cluster_size": 5180,
+      "min_cluster_fraction": 0.02820974882644775,
+      "max_cluster_fraction": 0.11524171839195532,
+      "cluster_size_cv": 0.28217115485500854,
+      "ari_vs_current_all_articles": 0.9607536182736376,
+      "combined_rank": 3.0
+    },
+    {
+      "method": "kmeans_full_embeddings_k18",
+      "n_clusters": 18,
+      "assigned_articles": 44949,
+      "uncertain_fraction": 0.1,
+      "silhouette_cosine": 0.08966575562953949,
+      "davies_bouldin": 3.9949396732787625,
+      "min_cluster_size": 1206,
+      "max_cluster_size": 3573,
+      "min_cluster_fraction": 0.026830407795501568,
+      "max_cluster_fraction": 0.07949008876726957,
+      "cluster_size_cv": 0.2645376230690927,
+      "ari_vs_current_all_articles": 0.7740195936442558,
+      "combined_rank": 6.0
+    },
+    {
+      "method": "kmeans_full_embeddings_k20",
+      "n_clusters": 20,
+      "assigned_articles": 44949,
+      "uncertain_fraction": 0.1,
+      "silhouette_cosine": 0.09057250618934631,
+      "davies_bouldin": 3.9328232911459438,
+      "min_cluster_size": 1127,
+      "max_cluster_size": 3670,
+      "min_cluster_fraction": 0.025072860352844336,
+      "max_cluster_fraction": 0.08164809005762086,
+      "cluster_size_cv": 0.33129363436311077,
+      "ari_vs_current_all_articles": 0.7208021163319299,
+      "combined_rank": 3.0
+    },
+    {
+      "method": "kmeans_full_embeddings_k25",
+      "n_clusters": 25,
+      "assigned_articles": 44949,
+      "uncertain_fraction": 0.1,
+      "silhouette_cosine": 0.08521046489477158,
+      "davies_bouldin": 4.072834374723899,
+      "min_cluster_size": 798,
+      "max_cluster_size": 3204,
+      "min_cluster_fraction": 0.017753453914436362,
+      "max_cluster_fraction": 0.07128078488954148,
+      "cluster_size_cv": 0.3567747471091332,
+      "ari_vs_current_all_articles": 0.5708060156997251,
+      "combined_rank": 8.0
+    }
+  ]
+}
